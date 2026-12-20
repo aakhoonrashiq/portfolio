@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import Link from "next/link";
+import { Menu, X, Download, FilePlus2 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 
 const NAV_ITEMS = [
@@ -128,12 +129,19 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Right Action */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Right Actions */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          <Link
+            href="/resume-builder"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-900/30 transition-all hover:opacity-95 hover:scale-[1.02]"
+          >
+            <FilePlus2 className="h-3.5 w-3.5" />
+            Build Resume
+          </Link>
           <a
             href={SITE_CONFIG.resumePath}
             download="Rashiq_Ashfaq_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition-all hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition-all hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:text-white"
           >
             <Download className="h-3.5 w-3.5" />
             Resume
@@ -183,10 +191,18 @@ export function Navbar() {
                   </a>
                 );
               })}
+              <Link
+                href="/resume-builder"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30"
+              >
+                <FilePlus2 className="h-4 w-4" />
+                Build Your Resume
+              </Link>
               <a
                 href={SITE_CONFIG.resumePath}
                 download="Rashiq_Ashfaq_Resume.pdf"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30"
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200"
               >
                 <Download className="h-4 w-4" />
                 Download Resume

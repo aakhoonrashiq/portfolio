@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUp, Mail, Linkedin, Github, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowUp, Mail, Linkedin, Github, Download, FilePlus2, Lock } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 
 export function Footer() {
@@ -71,7 +72,22 @@ export function Footer() {
 
         <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
-          <p>Built with Next.js, TypeScript, Tailwind CSS &amp; Framer Motion.</p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/resume-builder"
+              className="inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+            >
+              <FilePlus2 className="h-3 w-3" />
+              Build Resume
+            </Link>
+            <Link
+              href="/admin/resumes"
+              className="inline-flex items-center gap-1 hover:text-slate-300 transition-colors"
+            >
+              <Lock className="h-3 w-3" />
+              Admin
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

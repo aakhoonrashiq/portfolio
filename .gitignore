@@ -33,6 +33,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local resume submission fallback
+/.data/
+
 # vercel
 .vercel
 
