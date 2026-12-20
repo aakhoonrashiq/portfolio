@@ -57,8 +57,7 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+918491830975",
   location: "Kashmir, India",
   linkedinUrl: "https://www.linkedin.com/in/rashiq-ashfaq-3b76b1253/",
-  // Add your real GitHub profile URL here when ready (intentionally omitted to avoid fake links)
-  githubUrl: "",
+  githubUrl: "https://github.com/aakhoonrashiq",
   resumePath: "/Rashiq_Ashfaq_Resume.pdf",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rashiq-ashfaq-portfolio.vercel.app",
 };
