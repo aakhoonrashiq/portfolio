@@ -52,13 +52,13 @@ export async function saveSubmission(data: ResumeData): Promise<{
 
   const redis = getRedisConfig();
   if (redis) {
-    const res = await fetch(`${redis.url}/lpush/${REDIS_LIST_KEY}`, {
+    const res = await fetch(redis.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${redis.token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify([JSON.stringify(submission)]),
+      body: JSON.stringify(["LPUSH", REDIS_LIST_KEY, JSON.stringify(submission)]),
       cache: "no-store",
     });
 
@@ -92,11 +92,13 @@ export async function listSubmissions(): Promise<{
 }> {
   const redis = getRedisConfig();
   if (redis) {
-    const res = await fetch(`${redis.url}/lrange/${REDIS_LIST_KEY}/0/499`, {
-      method: "GET",
+    const res = await fetch(redis.url, {
+      method: "POST",
       headers: {
         Authorization: `Bearer ${redis.token}`,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify(["LRANGE", REDIS_LIST_KEY, 0, 499]),
       cache: "no-store",
     });
 
