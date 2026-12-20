@@ -181,13 +181,13 @@ export default function ResumeBuilderPage() {
         <div className="max-w-2xl mb-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-cyan-300 mb-4">
             <FileText className="h-3.5 w-3.5" />
-            Free ATS-Friendly Template
+            For Every Field &amp; Profession
           </div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Build Your <span className="text-gradient-animated">Resume</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Enter your details below to generate and download a clean, ATS-friendly PDF using the exact same layout as Rashiq Ashfaq&apos;s resume.
+            Anyone from any field — engineering, healthcare, business, finance, marketing, design, education, or students — can create and download a clean, ATS-friendly PDF resume in minutes.
           </p>
         </div>
 
@@ -238,7 +238,7 @@ export default function ResumeBuilderPage() {
                     required
                     value={form.title}
                     onChange={(e) => updateField("title", e.target.value)}
-                    placeholder="e.g. Data Scientist | AI/ML Engineer"
+                    placeholder="e.g. Software Engineer, Nurse, Accountant, Designer, Teacher"
                     className={inputClass}
                   />
                 </div>
@@ -397,29 +397,29 @@ export default function ResumeBuilderPage() {
               </h2>
               <div className="grid grid-cols-1 gap-3">
                 <div>
-                  <label className={labelClass}>Programming &amp; Data</label>
+                  <label className={labelClass}>Core Skills</label>
                   <input
                     value={form.skillsProgramming}
                     onChange={(e) => updateField("skillsProgramming", e.target.value)}
-                    placeholder="Python, Pandas, NumPy, SQL, MongoDB, Power BI, Excel"
+                    placeholder="e.g. Project Management, Research, Analysis, Accounting, Patient Care"
                     className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className={labelClass}>Machine Learning / Core Domain</label>
+                  <label className={labelClass}>Technical / Domain Skills</label>
                   <input
                     value={form.skillsMl}
                     onChange={(e) => updateField("skillsMl", e.target.value)}
-                    placeholder="Machine Learning, Scikit-learn, Regression, Classification, NLP"
+                    placeholder="e.g. Python, SQL, Financial Modeling, SEO, AutoCAD, Clinical Skills"
                     className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className={labelClass}>Development &amp; Engineering</label>
+                  <label className={labelClass}>Tools &amp; Software</label>
                   <input
                     value={form.skillsEngineering}
                     onChange={(e) => updateField("skillsEngineering", e.target.value)}
-                    placeholder="FastAPI, Docker, Git, GitHub, Jupyter, VS Code"
+                    placeholder="e.g. Excel, PowerPoint, Figma, Salesforce, Git, Notion, Google Workspace"
                     className={inputClass}
                   />
                 </div>
@@ -428,25 +428,25 @@ export default function ResumeBuilderPage() {
                   <input
                     value={form.skillsSoft}
                     onChange={(e) => updateField("skillsSoft", e.target.value)}
-                    placeholder="Problem Solving, Communication, Team Collaboration"
+                    placeholder="e.g. Problem Solving, Communication, Leadership, Team Collaboration"
                     className={inputClass}
                   />
                 </div>
               </div>
             </section>
 
-            {/* Projects */}
+            {/* Projects & Achievements */}
             <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
-                  4. Projects
+                  4. Projects &amp; Achievements
                 </h2>
                 <button
                   type="button"
                   onClick={addProject}
                   className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5" /> Add Project
+                  <Plus className="h-3.5 w-3.5" /> Add Item
                 </button>
               </div>
               <div className="space-y-3">
@@ -457,7 +457,7 @@ export default function ResumeBuilderPage() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
-                        Project #{idx + 1}
+                        Item #{idx + 1}
                       </span>
                       {form.projects.length > 1 && (
                         <button
@@ -470,7 +470,7 @@ export default function ResumeBuilderPage() {
                       )}
                     </div>
                     <input
-                      placeholder="Project title"
+                      placeholder="Project, campaign, research, or achievement title"
                       value={proj.title}
                       onChange={(e) => {
                         const next = [...form.projects];
@@ -481,7 +481,7 @@ export default function ResumeBuilderPage() {
                     />
                     <textarea
                       rows={2}
-                      placeholder="Short description of what you built and the tools used..."
+                      placeholder="Short description of what you accomplished and the tools/skills used..."
                       value={proj.description}
                       onChange={(e) => {
                         const next = [...form.projects];
@@ -513,7 +513,7 @@ export default function ResumeBuilderPage() {
                   className={inputClass}
                 />
                 <input
-                  placeholder="Degree (e.g. B.Tech in CS)"
+                  placeholder="Degree (e.g. B.A., B.Com, B.Sc, B.Tech, MBA)"
                   value={form.education.degree}
                   onChange={(e) =>
                     updateField("education", {
@@ -658,19 +658,19 @@ export default function ResumeBuilderPage() {
                 <div className="space-y-1 text-[11px] text-slate-700 leading-snug">
                   {previewData.skillsProgramming && (
                     <p>
-                      <strong className="text-slate-900">Programming &amp; Data:</strong>{" "}
+                      <strong className="text-slate-900">Core Skills:</strong>{" "}
                       {previewData.skillsProgramming}
                     </p>
                   )}
                   {previewData.skillsMl && (
                     <p>
-                      <strong className="text-slate-900">Machine Learning / Core:</strong>{" "}
+                      <strong className="text-slate-900">Technical / Domain Skills:</strong>{" "}
                       {previewData.skillsMl}
                     </p>
                   )}
                   {previewData.skillsEngineering && (
                     <p>
-                      <strong className="text-slate-900">Development &amp; Engineering:</strong>{" "}
+                      <strong className="text-slate-900">Tools &amp; Software:</strong>{" "}
                       {previewData.skillsEngineering}
                     </p>
                   )}
@@ -683,10 +683,10 @@ export default function ResumeBuilderPage() {
                 </div>
               </div>
 
-              {/* Projects */}
+              {/* Projects & Achievements */}
               <div>
                 <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-700 pb-1 mb-2">
-                  Projects
+                  Projects &amp; Achievements
                 </h3>
                 <div className="space-y-2">
                   {previewData.projects.map((p, i) => (

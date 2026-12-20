@@ -152,9 +152,9 @@ export function downloadResumePdf(data: ResumeData) {
 
   // --- SKILLS ---
   const skillGroups = [
-    { label: "Programming & Data", value: data.skillsProgramming },
-    { label: "Machine Learning / Core", value: data.skillsMl },
-    { label: "Development & Engineering", value: data.skillsEngineering },
+    { label: "Core Skills", value: data.skillsProgramming },
+    { label: "Technical / Domain Skills", value: data.skillsMl },
+    { label: "Tools & Software", value: data.skillsEngineering },
     { label: "Soft Skills", value: data.skillsSoft },
   ].filter((g) => g.value.trim());
 
@@ -169,9 +169,9 @@ export function downloadResumePdf(data: ResumeData) {
     }
   }
 
-  // --- PROJECTS ---
+  // --- PROJECTS & ACHIEVEMENTS ---
   if (data.projects.length > 0) {
-    drawSectionHeader("Projects");
+    drawSectionHeader("Projects & Achievements");
     for (const proj of data.projects) {
       ensureSpace(26);
       doc.setFont("helvetica", "bold");

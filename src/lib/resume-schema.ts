@@ -74,36 +74,36 @@ export const EMPTY_RESUME_DATA: ResumeData = {
 
 export const SAMPLE_RESUME_PLACEHOLDER: ResumeData = {
   fullName: "Aarav Sharma",
-  title: "Data Scientist | AI/ML Engineer",
+  title: "Project Coordinator | Operations & Analytics",
   email: "aarav.sharma@example.com",
   phone: "+91 98765 43210",
   location: "New Delhi, India",
   linkedin: "https://linkedin.com/in/aarav-sharma",
   summary:
-    "Data Scientist and Machine Learning Engineer experienced in predictive modeling, feature engineering, and building scalable Python-based analytics pipelines and REST APIs.",
+    "Detail-oriented professional experienced in project planning, stakeholder communication, reporting, and process improvement. Passionate about solving real-world problems and delivering measurable results across teams.",
   experiences: [
     {
-      role: "ML Engineer Intern",
-      company: "Tech Analytics Lab",
-      period: "Jan 2026 – Present",
+      role: "Operations Associate",
+      company: "Horizon Solutions Pvt Ltd",
+      period: "Jan 2025 – Present",
       bullets:
-        "Built predictive classification models using Python and Scikit-learn.\nDeveloped FastAPI endpoints integrated with PostgreSQL and MongoDB.\nAutomated reporting workflows and improved preprocessing reliability.",
+        "Coordinated cross-functional projects and kept deliverables on schedule.\nPrepared weekly performance reports and tracked key operational metrics.\nImproved team documentation and client onboarding workflows.",
     },
   ],
-  skillsProgramming: "Python, Pandas, NumPy, SQL, MongoDB, Power BI, Excel",
-  skillsMl: "Machine Learning, Scikit-learn, Regression, Classification, NLP, PCA",
-  skillsEngineering: "FastAPI, Docker, Git, GitHub, Jupyter Notebook, HTML, CSS",
-  skillsSoft: "Problem Solving, Analytical Thinking, Communication, Teamwork",
+  skillsProgramming: "Project Management, Reporting, Research, Data Analysis",
+  skillsMl: "Operations, Budgeting, Process Improvement, Client Relations",
+  skillsEngineering: "Microsoft Excel, PowerPoint, Google Workspace, Notion, Slack",
+  skillsSoft: "Communication, Problem Solving, Leadership, Team Collaboration",
   projects: [
     {
-      title: "AI Document Search Assistant",
+      title: "Workflow Improvement Initiative",
       description:
-        "Built a semantic search and summarization pipeline using Python, embeddings, and FastAPI.",
+        "Streamlined team reporting and task tracking templates to reduce weekly preparation time and improve clarity.",
     },
   ],
   education: {
     institution: "University Name",
-    degree: "B.Tech in Computer Science",
+    degree: "Bachelor's Degree (e.g. B.Tech / B.Com / B.Sc / B.A.)",
     period: "2022 – 2026",
   },
 };
