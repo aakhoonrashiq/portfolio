@@ -26,13 +26,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Submission rejected." }, { status: 400 });
   }
 
-  if (body.consent !== true) {
-    return NextResponse.json(
-      { error: "Please confirm you agree to share your details with the portfolio owner." },
-      { status: 400 }
-    );
-  }
-
   const checked = validateResumeData(body.resume);
   if (!checked.valid || !checked.data) {
     return NextResponse.json(

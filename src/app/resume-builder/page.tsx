@@ -28,7 +28,6 @@ const labelClass = "block text-xs font-medium text-slate-300 mb-1.5";
 
 export default function ResumeBuilderPage() {
   const [form, setForm] = useState<ResumeData>(EMPTY_RESUME_DATA);
-  const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<
     | { type: "idle" }
@@ -79,13 +78,6 @@ export default function ResumeBuilderPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!consent) {
-      setStatus({
-        type: "error",
-        message: "Please check the consent box before generating your resume.",
-      });
-      return;
-    }
 
     setStatus({ type: "submitting" });
     try {
@@ -94,7 +86,6 @@ export default function ResumeBuilderPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           resume: form,
-          consent,
           website: honeypot,
         }),
       });
@@ -546,21 +537,8 @@ export default function ResumeBuilderPage() {
               </div>
             </section>
 
-            {/* Consent & Submit */}
+            {/* Submit */}
             <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
-              <label className="flex items-start gap-3 cursor-pointer text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <input
-                  type="checkbox"
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-500 focus:ring-cyan-400"
-                />
-                <span>
-                  I understand that the resume details I enter here will be saved and shared with{" "}
-                  <strong className="text-white">Rashiq Ashfaq</strong> (portfolio owner) when I generate and download my PDF.
-                </span>
-              </label>
-
               {status.type === "success" && (
                 <div className="flex items-start gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-200">
                   <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-400" />
