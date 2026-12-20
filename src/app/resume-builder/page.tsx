@@ -100,9 +100,19 @@ export default function ResumeBuilderPage() {
       });
       const json = await res.json();
       if (!res.ok) {
+        // Still allow client validation errors (400) to stop, otherwise let PDF download proceed
+        if (res.status === 400) {
+          setStatus({
+            type: "error",
+            message: json.error || "Please check your entries and try again.",
+          });
+          return;
+        }
+        downloadResumePdf(form);
         setStatus({
           type: "error",
-          message: json.error || "Could not generate resume. Please check your entries.",
+          message:
+            "Your PDF downloaded, but the server could not save your submission right now.",
         });
         return;
       }
@@ -114,9 +124,11 @@ export default function ResumeBuilderPage() {
           "Your PDF resume has been generated and downloaded! You can tweak any field and download again.",
       });
     } catch {
+      downloadResumePdf(form);
       setStatus({
         type: "error",
-        message: "Network error while saving your resume submission. Please try again.",
+        message:
+          "Your PDF downloaded, but a network error prevented saving your submission to the server.",
       });
     }
   };

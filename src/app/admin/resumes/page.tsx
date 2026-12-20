@@ -28,7 +28,7 @@ export default function AdminResumesPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submissions, setSubmissions] = useState<ResumeSubmission[]>([]);
-  const [storageMode, setStorageMode] = useState<"redis" | "local">("local");
+  const [storageMode, setStorageMode] = useState<"redis" | "local" | "tmp">("local");
   const [search, setSearch] = useState("");
   const [expandedId, setExpandedId] = useState("");
 
@@ -195,10 +195,15 @@ export default function AdminResumesPage() {
                       <Database className="h-3.5 w-3.5 text-emerald-400" />
                       Storage: Persistent Upstash Redis
                     </>
+                  ) : storageMode === "tmp" ? (
+                    <>
+                      <HardDrive className="h-3.5 w-3.5 text-amber-400" />
+                      Storage: Temporary /tmp (connect Upstash Redis in Vercel for permanent storage)
+                    </>
                   ) : (
                     <>
                       <HardDrive className="h-3.5 w-3.5 text-amber-400" />
-                      Storage: Local file (ephemeral on Vercel — connect Upstash Redis for permanent storage)
+                      Storage: Local file (.data)
                     </>
                   )}
                 </div>

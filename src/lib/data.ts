@@ -59,7 +59,7 @@ export const SITE_CONFIG = {
   linkedinUrl: "https://www.linkedin.com/in/rashiq-ashfaq-3b76b1253/",
   githubUrl: "https://github.com/aakhoonrashiq",
   resumePath: "/Rashiq_Ashfaq_Resume.pdf",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rashiq-ashfaq-portfolio.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-aakhoon-rashiq-r1k5imeqys.vercel.app",
 };
 
 export const ABOUT_HIGHLIGHTS = [

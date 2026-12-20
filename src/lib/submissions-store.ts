@@ -5,6 +5,7 @@ import type { ResumeData, ResumeSubmission } from "./resume-schema";
 
 const REDIS_LIST_KEY = "portfolio:resume_submissions";
 const LOCAL_FILE = path.join(process.cwd(), ".data", "resume-submissions.json");
+const TMP_FILE = path.join("/tmp", "portfolio-resume-submissions.json");
 
 function getRedisConfig() {
   const url =
@@ -17,13 +18,31 @@ function getRedisConfig() {
   return null;
 }
 
-export function getStorageMode(): "redis" | "local" {
-  return getRedisConfig() ? "redis" : "local";
+export type StorageMode = "redis" | "local" | "tmp";
+
+export function getStorageMode(): StorageMode {
+  if (getRedisConfig()) return "redis";
+  return process.env.VERCEL ? "tmp" : "local";
+}
+
+async function readJsonFile(filePath: string): Promise<ResumeSubmission[]> {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeJsonFile(filePath: string, items: ResumeSubmission[]) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, JSON.stringify(items, null, 2), "utf8");
 }
 
 export async function saveSubmission(data: ResumeData): Promise<{
   submission: ResumeSubmission;
-  storageMode: "redis" | "local";
+  storageMode: StorageMode;
 }> {
   const submission: ResumeSubmission = {
     id: crypto.randomUUID(),
@@ -49,25 +68,27 @@ export async function saveSubmission(data: ResumeData): Promise<{
     return { submission, storageMode: "redis" };
   }
 
-  // Local file fallback (great for localhost development; ephemeral on Vercel)
-  await fs.mkdir(path.dirname(LOCAL_FILE), { recursive: true });
-  let existing: ResumeSubmission[] = [];
-  try {
-    const raw = await fs.readFile(LOCAL_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) existing = parsed;
-  } catch {
-    existing = [];
+  // Try local .data/ file on dev machines; fall back to writable /tmp on Vercel serverless
+  if (!process.env.VERCEL) {
+    try {
+      const existing = await readJsonFile(LOCAL_FILE);
+      existing.unshift(submission);
+      await writeJsonFile(LOCAL_FILE, existing);
+      return { submission, storageMode: "local" };
+    } catch {
+      // Fall through to /tmp if project directory is read-only
+    }
   }
 
-  existing.unshift(submission);
-  await fs.writeFile(LOCAL_FILE, JSON.stringify(existing, null, 2), "utf8");
-  return { submission, storageMode: "local" };
+  const existingTmp = await readJsonFile(TMP_FILE);
+  existingTmp.unshift(submission);
+  await writeJsonFile(TMP_FILE, existingTmp);
+  return { submission, storageMode: "tmp" };
 }
 
 export async function listSubmissions(): Promise<{
   submissions: ResumeSubmission[];
-  storageMode: "redis" | "local";
+  storageMode: StorageMode;
 }> {
   const redis = getRedisConfig();
   if (redis) {
@@ -100,14 +121,16 @@ export async function listSubmissions(): Promise<{
     return { submissions, storageMode: "redis" };
   }
 
-  try {
-    const raw = await fs.readFile(LOCAL_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return {
-      submissions: Array.isArray(parsed) ? parsed : [],
-      storageMode: "local",
-    };
-  } catch {
-    return { submissions: [], storageMode: "local" };
+  if (!process.env.VERCEL) {
+    const localItems = await readJsonFile(LOCAL_FILE);
+    if (localItems.length > 0) {
+      return { submissions: localItems, storageMode: "local" };
+    }
   }
+
+  const tmpItems = await readJsonFile(TMP_FILE);
+  return {
+    submissions: tmpItems,
+    storageMode: process.env.VERCEL ? "tmp" : "local",
+  };
 }
