@@ -3,20 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDownToLine, Menu, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 
 const NAV_ITEMS = [
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -54,10 +53,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
+      className={`hero-nav sticky top-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "bg-[#0B0B0B]/92 backdrop-blur-md border-b border-[#F2F0EC]/10"
-          : "bg-[#0E0E0E]/70 border-b border-[#F2F0EC]/8"
+          ? "bg-[#0C0C0C]/92 backdrop-blur-md border-b border-[#F2F0EC]/10"
+          : "bg-[#0E0E0E]/60 border-b border-[#F2F0EC]/8"
       }`}
     >
       <nav
@@ -77,8 +76,8 @@ export function Navbar() {
           <span>{SITE_CONFIG.name}</span>
         </a>
 
-        {/* Center Navigation */}
-        <div className="hidden lg:flex items-center gap-8">
+        {/* Center Minimal Navigation */}
+        <div className="hidden lg:flex items-center gap-9">
           {NAV_ITEMS.map((item) => {
             const active = activeSection === item.id;
             return (
@@ -92,7 +91,7 @@ export function Navbar() {
                 className={`relative py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] transition-colors ${
                   active
                     ? "text-[#F2F0EC]"
-                    : "text-[#A5A5A5] hover:text-[#F2F0EC]"
+                    : "text-[#8E8E8E] hover:text-[#F2F0EC]"
                 }`}
               >
                 {item.label}
@@ -112,25 +111,21 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-5">
           <Link
             href="/resume-builder"
-            className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#A5A5A5] hover:text-[#F2F0EC] transition-colors"
+            className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#8E8E8E] hover:text-[#F2F0EC] transition-colors"
           >
             Build Resume
           </Link>
           <a
-            href={SITE_CONFIG.resumePath}
-            download="Rashiq_Ashfaq_Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#F2F0EC] border-b border-[#F2F0EC]/30 pb-0.5 hover:border-[#C83E37] hover:text-[#F2F0EC] transition-colors"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("contact");
+            }}
+            className="group inline-flex items-center gap-1.5 border-b border-[#F2F0EC]/35 pb-0.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#F2F0EC] hover:border-[#C83E37] transition-colors"
           >
-            Resume
-            <ArrowDownToLine className="h-3 w-3 text-[#C83E37]" />
+            Let&apos;s Talk
+            <ArrowUpRight className="h-3 w-3 text-[#C83E37] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
-          <span
-            title="Available for opportunities"
-            className="inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#777777]"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C83E37] animate-pulse" />
-            Open
-          </span>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -153,7 +148,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden border-t border-[#F2F0EC]/10 bg-[#0B0B0B]"
+            className="lg:hidden overflow-hidden border-t border-[#F2F0EC]/10 bg-[#0C0C0C]"
           >
             <div className="px-5 py-5 flex flex-col gap-3">
               {NAV_ITEMS.map((item) => (
@@ -169,10 +164,20 @@ export function Navbar() {
                   {item.label}
                 </a>
               ))}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("contact");
+                }}
+                className="py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.22em] text-[#F2F0EC] border-b border-[#F2F0EC]/8"
+              >
+                Let&apos;s Talk
+              </a>
               <Link
                 href="/resume-builder"
                 onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.22em] text-[#F2F0EC] border-b border-[#F2F0EC]/8"
+                className="py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.22em] text-[#A5A5A5] hover:text-[#F2F0EC] border-b border-[#F2F0EC]/8"
               >
                 Build Resume
               </Link>

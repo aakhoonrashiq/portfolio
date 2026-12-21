@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --outer-charcoal: #252525;
-  --canvas-graphite: #171717;
-  --canvas-black: #0b0b0b;
+  --outer-charcoal: #222222;
+  --canvas-graphite: #161616;
+  --canvas-black: #0c0c0c;
   --surface-elevated: #141414;
   --ink-primary: #f2f0ec;
   --ink-muted: #a5a5a5;
   --ink-dim: #777777;
   --accent-crimson: #c83e37;
-  --hairline: rgba(242, 240, 236, 0.11);
+  --hairline: rgba(242, 240, 236, 0.1);
   --hairline-strong: rgba(242, 240, 236, 0.22);
 }
 
@@ -22,7 +22,9 @@
   }
 
   body {
-    background: linear-gradient(160deg, #2b2b2b 0%, #252525 45%, #1d1d1d 100%);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(72, 72, 72, 0.36), transparent 65%),
+      linear-gradient(165deg, #2b2b2b 0%, #222222 48%, #181818 100%);
     color: var(--ink-primary);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -35,24 +37,33 @@
   }
 }
 
-/* Main rounded editorial canvas framing */
+/* Very subtle film grain overlay for atmospheric depth */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Main rounded rectangular panel frame inspired by cinematic product launches */
 .portfolio-canvas {
-  background: linear-gradient(180deg, #101010 0%, #0b0b0b 38%, #111111 72%, #0b0b0b 100%);
-  border: 1px solid rgba(242, 240, 236, 0.08);
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(242, 240, 236, 0.045), transparent 70%),
+    linear-gradient(180deg, #121212 0%, #0c0c0c 38%, #111111 74%, #0c0c0c 100%);
+  border: 1px solid rgba(242, 240, 236, 0.09);
   box-shadow:
-    0 40px 100px -30px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(242, 240, 236, 0.06);
+    0 46px 120px -36px rgba(0, 0, 0, 0.86),
+    inset 0 1px 0 rgba(242, 240, 236, 0.07);
+}
+
+/* Subtle architectural surface panel */
+.surface-panel {
+  background: linear-gradient(180deg, rgba(22, 22, 22, 0.92) 0%, rgba(16, 16, 16, 0.95) 100%);
+  border: 1px solid rgba(242, 240, 236, 0.085);
 }
 
 /* Structural hairline rule */
 .rule-hairline {
-  border-color: rgba(242, 240, 236, 0.11);
-}
-
-/* Minimal industrial surface (no flashy neon glassmorphism) */
-.surface-panel {
-  background-color: #141414;
-  border: 1px solid rgba(242, 240, 236, 0.09);
+  border-color: rgba(242, 240, 236, 0.1);
 }
 
 /* Custom scrollbar */
@@ -61,7 +72,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #1d1d1d;
+  background: #1a1a1a;
 }
 
 ::-webkit-scrollbar-thumb {

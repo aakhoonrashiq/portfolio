@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 /**
- * Original procedural 3D industrial sculpture inspired by precision mechanical
- * product design: brushed graphite monoliths, interlocking anodized rings,
- * machined core, and restrained crimson mechanical accent elements.
- * Falls back gracefully to a crisp architectural SVG if WebGL is unavailable.
+ * Procedural 3D industrial sculpture with realistic metallic lighting,
+ * mouse-responsive parallax, continuous floating motion, scroll-linked
+ * rotation, and a graceful SVG fallback when WebGL is unavailable.
  */
 export function HeroMechanicalScene() {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -33,55 +32,55 @@ export function HeroMechanicalScene() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const width = container.clientWidth || 500;
-    const height = container.clientHeight || 500;
+    const width = container.clientWidth || 460;
+    const height = container.clientHeight || 460;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0, 0.35, 7.2);
+    camera.position.set(0, 0.25, 7.1);
 
-    // Studio product lighting
-    const ambient = new THREE.AmbientLight(0xf2f0ec, 0.42);
+    // Studio three-point + crimson rim lighting
+    const ambient = new THREE.AmbientLight(0xf2f0ec, 0.45);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xf2f0ec, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xf2f0ec, 2.6);
     keyLight.position.set(4.5, 5.5, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc8c8c8, 1.45);
-    rimLight.position.set(-5, 2.2, -3.5);
+    const rimLight = new THREE.DirectionalLight(0xd0d0d0, 1.55);
+    rimLight.position.set(-5.2, 2.6, -3.5);
     scene.add(rimLight);
 
-    const crimsonBounce = new THREE.PointLight(0xc83e37, 2.8, 9);
-    crimsonBounce.position.set(2.4, -1.6, 2.2);
+    const crimsonBounce = new THREE.PointLight(0xc83e37, 2.9, 9);
+    crimsonBounce.position.set(2.3, -1.6, 2.2);
     scene.add(crimsonBounce);
 
-    const underFill = new THREE.DirectionalLight(0x505050, 0.7);
+    const underFill = new THREE.DirectionalLight(0x555555, 0.72);
     underFill.position.set(0, -4, 2);
     scene.add(underFill);
 
-    // Materials — industrial brushed graphite, matte obsidian, satin aluminum, crimson anodized metal
+    // Materials
     const obsidianMat = new THREE.MeshStandardMaterial({
-      color: 0x161616,
-      metalness: 0.82,
-      roughness: 0.28,
+      color: 0x151515,
+      metalness: 0.85,
+      roughness: 0.24,
     });
 
     const graphiteMat = new THREE.MeshStandardMaterial({
-      color: 0x2a2a2a,
-      metalness: 0.72,
-      roughness: 0.36,
+      color: 0x2c2c2c,
+      metalness: 0.74,
+      roughness: 0.34,
     });
 
     const satinMetalMat = new THREE.MeshStandardMaterial({
-      color: 0xa5a5a5,
-      metalness: 0.92,
-      roughness: 0.22,
+      color: 0xb0b0b0,
+      metalness: 0.94,
+      roughness: 0.2,
     });
 
     const crimsonMat = new THREE.MeshStandardMaterial({
@@ -98,11 +97,10 @@ export function HeroMechanicalScene() {
       opacity: 0.14,
     });
 
-    // Root assembly
     const assembly = new THREE.Group();
     scene.add(assembly);
 
-    // 1. Machined octahedral core + inner crimson sphere
+    // Machined icosahedron core
     const coreGeo = new THREE.IcosahedronGeometry(0.95, 1);
     const coreMesh = new THREE.Mesh(coreGeo, obsidianMat);
     assembly.add(coreMesh);
@@ -111,7 +109,7 @@ export function HeroMechanicalScene() {
       new THREE.WireframeGeometry(coreGeo),
       wireMat
     );
-    coreWire.scale.setScalar(1.015);
+    coreWire.scale.setScalar(1.018);
     assembly.add(coreWire);
 
     const innerCore = new THREE.Mesh(
@@ -120,7 +118,7 @@ export function HeroMechanicalScene() {
     );
     assembly.add(innerCore);
 
-    // 2. Precision outer machined ring
+    // Outer precision ring
     const outerRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.05, 0.095, 24, 96),
       graphiteMat
@@ -129,7 +127,7 @@ export function HeroMechanicalScene() {
     outerRing.rotation.y = Math.PI * 0.18;
     assembly.add(outerRing);
 
-    // 3. Satin aluminum inner gimbal ring
+    // Inner satin aluminum gimbal ring
     const midRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.56, 0.045, 18, 84),
       satinMetalMat
@@ -138,7 +136,7 @@ export function HeroMechanicalScene() {
     midRing.rotation.z = Math.PI * 0.12;
     assembly.add(midRing);
 
-    // 4. Restrained crimson mechanical accent arc/ring
+    // Restrained crimson accent arc
     const crimsonRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.32, 0.022, 16, 72, Math.PI * 1.15),
       crimsonMat
@@ -147,13 +145,13 @@ export function HeroMechanicalScene() {
     crimsonRing.rotation.y = -Math.PI * 0.3;
     assembly.add(crimsonRing);
 
-    // 5. Floating geometric industrial plates (data modules)
+    // Floating machined geometry plates
     const platesGroup = new THREE.Group();
     const plateSpecs = [
-      { pos: [1.65, 1.05, 0.65], rot: [0.3, -0.5, 0.15], size: [0.72, 0.14, 0.48], mat: graphiteMat },
-      { pos: [-1.7, -0.95, 0.55], rot: [-0.25, 0.45, -0.2], size: [0.82, 0.12, 0.52], mat: obsidianMat },
-      { pos: [-1.35, 1.25, -0.55], rot: [0.4, 0.6, 0.1], size: [0.48, 0.48, 0.08], mat: satinMetalMat },
-      { pos: [1.55, -1.15, -0.45], rot: [-0.35, -0.4, 0.2], size: [0.58, 0.1, 0.36], mat: crimsonMat },
+      { pos: [1.62, 1.05, 0.65], rot: [0.3, -0.5, 0.15], size: [0.7, 0.14, 0.46], mat: graphiteMat },
+      { pos: [-1.68, -0.95, 0.55], rot: [-0.25, 0.45, -0.2], size: [0.8, 0.12, 0.5], mat: obsidianMat },
+      { pos: [-1.35, 1.25, -0.55], rot: [0.4, 0.6, 0.1], size: [0.46, 0.46, 0.08], mat: satinMetalMat },
+      { pos: [1.52, -1.12, -0.45], rot: [-0.35, -0.4, 0.2], size: [0.56, 0.1, 0.34], mat: crimsonMat },
     ] as const;
 
     plateSpecs.forEach((spec) => {
@@ -165,7 +163,7 @@ export function HeroMechanicalScene() {
     });
     assembly.add(platesGroup);
 
-    // 6. Precision tick caliper cylinders on outer ring
+    // Caliper tick pins on outer ring
     for (let i = 0; i < 12; i++) {
       const angle = (i / 12) * Math.PI * 2;
       const pin = new THREE.Mesh(
@@ -177,21 +175,41 @@ export function HeroMechanicalScene() {
       outerRing.add(pin);
     }
 
-    // Mouse parallax state
+    // Soft floating floor shadow halo
+    const shadowHalo = new THREE.Mesh(
+      new THREE.CircleGeometry(1.75, 48),
+      new THREE.MeshBasicMaterial({
+        color: 0x000000,
+        transparent: true,
+        opacity: 0.35,
+      })
+    );
+    shadowHalo.rotation.x = -Math.PI / 2;
+    shadowHalo.position.y = -2.4;
+    scene.add(shadowHalo);
+
+    // Mouse & scroll-driven interaction state
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
+    let scrollRatio = 0;
 
     const onMouseMove = (e: MouseEvent) => {
       target.x = (e.clientX / window.innerWidth) * 2 - 1;
       target.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
+    const onScroll = () => {
+      const max = Math.max(window.innerHeight, 600);
+      scrollRatio = Math.min(1, Math.max(0, window.scrollY / max));
+    };
+
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 500;
-      const h = container.clientHeight || 500;
+      const w = container.clientWidth || 460;
+      const h = container.clientHeight || 460;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -199,19 +217,24 @@ export function HeroMechanicalScene() {
 
     window.addEventListener("resize", onResize);
 
-    // Subtle controlled animation loop
+    // Smooth cinematic animation loop
     let rafId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
       const t = clock.getElapsedTime();
-      current.x += (target.x - current.x) * 0.04;
-      current.y += (target.y - current.y) * 0.04;
+      current.x += (target.x - current.x) * 0.045;
+      current.y += (target.y - current.y) * 0.045;
 
       if (!prefersReduced) {
-        assembly.rotation.y = current.x * 0.42 + t * 0.1;
-        assembly.rotation.x = current.y * 0.24 + Math.sin(t * 0.35) * 0.06;
-        assembly.position.y = Math.sin(t * 0.7) * 0.08;
+        // Gentle entrance scale settle over first 1.2s
+        const ease = Math.min(1, t / 1.1);
+        const s = 0.88 + (1 - Math.pow(1 - ease, 3)) * 0.12 - scrollRatio * 0.08;
+        assembly.scale.setScalar(s);
+
+        assembly.rotation.y = current.x * 0.42 + t * 0.09 + scrollRatio * 0.85;
+        assembly.rotation.x = current.y * 0.24 + Math.sin(t * 0.35) * 0.06 + scrollRatio * 0.28;
+        assembly.position.y = Math.sin(t * 0.68) * 0.08 - scrollRatio * 0.35;
 
         outerRing.rotation.z = t * 0.06;
         midRing.rotation.y = -t * 0.12;
@@ -233,6 +256,7 @@ export function HeroMechanicalScene() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments) {
@@ -254,7 +278,7 @@ export function HeroMechanicalScene() {
   if (webglError) {
     return (
       <div className="relative flex h-full w-full items-center justify-center">
-        <svg viewBox="0 0 360 360" className="h-72 w-72 sm:h-96 sm:w-96">
+        <svg viewBox="0 0 360 360" className="h-64 w-64 sm:h-80 sm:w-80">
           <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(242,240,236,0.18)" strokeWidth="1" />
           <circle cx="180" cy="180" r="108" fill="none" stroke="rgba(242,240,236,0.32)" strokeWidth="1.5" strokeDasharray="10 8" />
           <path d="M 180 68 A 112 112 0 0 1 285 215" fill="none" stroke="#C83E37" strokeWidth="2.5" />
@@ -269,7 +293,7 @@ export function HeroMechanicalScene() {
     <div
       ref={mountRef}
       aria-label="Interactive 3D industrial mechanical composition representing intelligent software systems"
-      className="h-full w-full min-h-[340px] sm:min-h-[430px] lg:min-h-[500px] cursor-grab active:cursor-grabbing"
+      className="h-full w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] cursor-grab active:cursor-grabbing"
     />
   );
 }
