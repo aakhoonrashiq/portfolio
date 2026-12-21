@@ -82,6 +82,7 @@ export function KeychronPortfolioExperience() {
   const bgRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progRef = useRef<HTMLElement | null>(null);
+  const pctTextRef = useRef<HTMLSpanElement | null>(null);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [expIdx, setExpIdx] = useState(0);
@@ -561,9 +562,15 @@ export function KeychronPortfolioExperience() {
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
 
+    // Always start at the very top on page refresh
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+
     onResize();
-    onScroll();
-    currentScroll = targetScroll;
+    targetScroll = 0;
+    currentScroll = 0;
 
     const render = () => {
       if (paused) {
@@ -654,7 +661,10 @@ export function KeychronPortfolioExperience() {
       }
 
       if (progRef.current) {
-        progRef.current.style.width = `${p * 100}%`;
+        progRef.current.style.height = `${p * 100}%`;
+      }
+      if (pctTextRef.current) {
+        pctTextRef.current.textContent = `${Math.round(p * 100)}%`;
       }
 
       renderer.render(scene, camera);
@@ -979,25 +989,37 @@ export function KeychronPortfolioExperience() {
         </section>
       </main>
 
+      {/* Fixed Right-Edge Vertical Scroll Indicator */}
+      <div
+        aria-hidden="true"
+        className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-[6] flex flex-col items-center gap-2.5 rounded-full border border-white/15 bg-black/30 backdrop-blur-md px-2 py-3 shadow-lg"
+      >
+        <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-[#f4f4f2]/85 [writing-mode:vertical-rl]">
+          Scroll
+        </span>
+        <span className="relative h-[112px] w-[3px] rounded-full bg-white/25 overflow-hidden block">
+          <i
+            ref={progRef}
+            className="absolute left-0 top-0 w-full h-0 rounded-full bg-[#e8553a] block"
+          />
+        </span>
+        <span
+          ref={pctTextRef}
+          className="text-[10px] font-medium tabular-nums text-[#f4f4f2]"
+        >
+          0%
+        </span>
+      </div>
+
       {/* Fixed Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em]">
+      <footer className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em] pointer-events-none">
         <button
           type="button"
           onClick={handleShare}
-          className="text-[#f4f4f2]/90 hover:text-[#e8553a] transition-colors cursor-pointer"
+          className="pointer-events-auto text-[#f4f4f2]/90 hover:text-[#e8553a] transition-colors cursor-pointer"
         >
           {copied ? "Link copied" : "Share"}
         </button>
-
-        <div className="flex items-center gap-2.5 text-[#f4f4f2]/90">
-          <span>Scroll</span>
-          <span className="relative h-[1px] w-[60px] bg-white/35 overflow-hidden">
-            <i
-              ref={progRef}
-              className="absolute left-0 top-0 h-full w-0 bg-white block"
-            />
-          </span>
-        </div>
       </footer>
 
       {/* 700vh Scroll Driver */}
