@@ -2,7 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
+import { MechanicalKeyboardScroll } from "@/components/MechanicalKeyboardScroll";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
@@ -27,7 +27,7 @@ export default function HomePage() {
         <div className="portfolio-canvas mx-auto max-w-[1380px] overflow-x-clip md:rounded-[28px]">
           <Navbar />
           <main>
-            <Hero />
+            <MechanicalKeyboardScroll />
             <About />
             <Skills />
             <Projects />
