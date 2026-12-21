@@ -33,7 +33,7 @@ export function Experience() {
           {/* Vertical timeline line */}
           <div
             aria-hidden="true"
-            className="absolute left-5 md:left-7 top-2 bottom-2 w-px bg-gradient-to-b from-cyan-400/60 via-blue-500/40 to-violet-500/15"
+            className="absolute left-5 md:left-7 top-2 bottom-2 w-px bg-gradient-to-b from-[#DAF1DE]/60 via-[#8EB69B]/45 to-[#235347]/20"
           />
 
           <div className="space-y-6">
@@ -52,16 +52,16 @@ export function Experience() {
                   <div
                     className={`absolute left-[13px] md:left-[21px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 ${
                       exp.current
-                        ? "border-cyan-300 bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.85)]"
-                        : "border-blue-400/70 bg-[#050811]"
+                        ? "border-[#DAF1DE] bg-[#8EB69B] shadow-[0_0_16px_rgba(218,241,222,0.65)]"
+                        : "border-[#8EB69B]/70 bg-[#051F20]"
                     }`}
                   />
 
                   <div
                     className={`glass-card rounded-2xl overflow-hidden transition-all duration-300 ${
                       isOpen
-                        ? "border-cyan-400/40 shadow-[0_20px_50px_-28px_rgba(34,211,238,0.35)]"
-                        : "hover:border-slate-700"
+                        ? "border-[#8EB69B]/55 shadow-[0_20px_50px_-28px_rgba(142,182,155,0.35)]"
+                        : "hover:border-[#8EB69B]/35"
                     }`}
                   >
                     <button
@@ -72,8 +72,8 @@ export function Experience() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-slate-300">
-                            <Calendar className="h-3 w-3 text-cyan-400" />
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#235347] bg-[#163832]/80 px-2.5 py-0.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-slate-300">
+                            <Calendar className="h-3 w-3 text-[#8EB69B]" />
                             {exp.period}
                           </span>
                           {exp.current && (
@@ -82,7 +82,7 @@ export function Experience() {
                               Current
                             </span>
                           )}
-                          <span className="text-[11px] font-medium text-violet-300/90 px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-400/20">
+                          <span className="text-[11px] font-medium text-[#8EB69B] px-2 py-0.5 rounded-full bg-[#163832]/70 border border-[#8EB69B]/25">
                             {exp.domain}
                           </span>
                         </div>
@@ -92,26 +92,26 @@ export function Experience() {
                         </h3>
 
                         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-300">
-                          <span className="inline-flex items-center gap-1.5 font-medium text-cyan-300">
+                          <span className="inline-flex items-center gap-1.5 font-medium text-[#8EB69B]">
                             <Briefcase className="h-3.5 w-3.5" />
                             {exp.company}
                           </span>
                           {exp.location && (
-                            <span className="inline-flex items-center gap-1 text-slate-400">
+                            <span className="inline-flex items-center gap-1 text-[#8EB69B]">
                               <MapPin className="h-3.5 w-3.5" />
                               {exp.location}
                             </span>
                           )}
                         </div>
 
-                        <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                        <p className="mt-3 text-sm leading-relaxed text-[#8EB69B]">
                           {exp.summary}
                         </p>
                       </div>
 
                       <span
-                        className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 transition-transform duration-300 ${
-                          isOpen ? "rotate-180 border-cyan-400/40 text-cyan-300" : ""
+                        className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#235347] bg-[#163832]/80 text-slate-300 transition-transform duration-300 ${
+                          isOpen ? "rotate-180 border-[#8EB69B]/55 text-[#8EB69B]" : ""
                         }`}
                       >
                         <ChevronDown className="h-4 w-4" />
@@ -127,8 +127,8 @@ export function Experience() {
                           transition={{ duration: 0.28, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-slate-800/80 px-5 sm:px-6 pb-6 pt-5 bg-slate-950/35">
-                            <p className="text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-slate-500 mb-3">
+                          <div className="border-t border-[#235347]/85 px-5 sm:px-6 pb-6 pt-5 bg-[#0B2B26]/45">
+                            <p className="text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#8EB69B]/70 mb-3">
                               Key Responsibilities
                             </p>
                             <ul className="space-y-2.5">
@@ -137,7 +137,7 @@ export function Experience() {
                                   key={i}
                                   className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed"
                                 >
-                                  <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                                  <CheckCircle2 className="h-4 w-4 text-[#8EB69B] shrink-0 mt-0.5" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -147,7 +147,7 @@ export function Experience() {
                               {exp.technologies.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-lg border border-slate-700/70 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-slate-200"
+                                  className="rounded-lg border border-[#235347] bg-[#163832]/90 px-2.5 py-1 text-xs font-medium text-slate-200"
                                 >
                                   {tech}
                                 </span>

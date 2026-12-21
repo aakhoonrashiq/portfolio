@@ -66,7 +66,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#050811]/80 backdrop-blur-xl border-b border-slate-800/70 shadow-lg shadow-black/20"
+          ? "bg-[#051F20]/80 backdrop-blur-xl border-b border-[#235347]/75 shadow-lg shadow-black/20"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -81,25 +81,25 @@ export function Navbar() {
             e.preventDefault();
             handleNavClick("home");
           }}
-          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8EB69B] rounded-lg"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-cyan-400 to-violet-500 p-[1px]">
-            <span className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#070b17] font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-white group-hover:bg-[#0d152a] transition-colors">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#235347] via-[#8EB69B] to-[#DAF1DE] p-[1px]">
+            <span className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#0B2B26] font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-white group-hover:bg-[#163832] transition-colors">
               {SITE_CONFIG.initials}
             </span>
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-[family-name:var(--font-space-grotesk)] text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+            <span className="font-[family-name:var(--font-space-grotesk)] text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-[#8EB69B] transition-colors">
               {SITE_CONFIG.name}
             </span>
-            <span className="hidden sm:block text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-slate-400 tracking-wider uppercase mt-0.5">
+            <span className="hidden sm:block text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B] tracking-wider uppercase mt-0.5">
               AI &amp; Data Science
             </span>
           </div>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-1 rounded-full border border-slate-800/70 bg-slate-950/50 px-2 py-1.5 backdrop-blur-md">
+        <div className="hidden lg:flex items-center gap-1 rounded-full border border-[#235347]/75 bg-[#0B2B26]/60 px-2 py-1.5 backdrop-blur-md">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -113,14 +113,14 @@ export function Navbar() {
                 className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 ${
                   isActive
                     ? "text-white"
-                    : "text-slate-400 hover:text-slate-100"
+                    : "text-[#8EB69B] hover:text-[#DAF1DE]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="active-nav-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-violet-500/20 border border-cyan-400/30"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#235347]/70 via-[#163832]/80 to-[#8EB69B]/20 border border-[#8EB69B]/40"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -133,7 +133,7 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-2.5">
           <Link
             href="/resume-builder"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-900/30 transition-all hover:opacity-95 hover:scale-[1.02]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#235347] via-[#4E8A74] to-[#8EB69B] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#051F20]/70 transition-all hover:opacity-95 hover:scale-[1.02]"
           >
             <FilePlus2 className="h-3.5 w-3.5" />
             Build Resume
@@ -141,7 +141,7 @@ export function Navbar() {
           <a
             href={SITE_CONFIG.resumePath}
             download="Rashiq_Ashfaq_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition-all hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#8EB69B]/40 bg-[#163832]/75 px-3.5 py-2 text-xs font-semibold text-[#DAF1DE] transition-all hover:bg-[#235347] hover:border-[#DAF1DE]/60 hover:text-white"
           >
             <Download className="h-3.5 w-3.5" />
             Resume
@@ -154,7 +154,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-200 hover:border-cyan-400/40 hover:text-white transition-colors"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#235347]/90 bg-[#163832]/80 text-slate-200 hover:border-[#8EB69B]/55 hover:text-white transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -168,7 +168,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden overflow-hidden border-b border-slate-800/80 bg-[#050811]/95 backdrop-blur-2xl"
+            className="lg:hidden overflow-hidden border-b border-[#235347]/85 bg-[#051F20]/95 backdrop-blur-2xl"
           >
             <div className="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -183,8 +183,8 @@ export function Navbar() {
                     }}
                     className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-gradient-to-r from-blue-500/20 to-cyan-500/15 text-cyan-200 border border-cyan-400/25"
-                        : "text-slate-300 hover:bg-slate-800/50 hover:text-white"
+                        ? "bg-gradient-to-r from-[#235347]/75 to-[#8EB69B]/20 text-[#DAF1DE] border border-[#8EB69B]/35"
+                        : "text-slate-300 hover:bg-[#163832] hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -194,7 +194,7 @@ export function Navbar() {
               <Link
                 href="/resume-builder"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#235347] via-[#4E8A74] to-[#8EB69B] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#051F20]/70"
               >
                 <FilePlus2 className="h-4 w-4" />
                 Build Your Resume
@@ -202,7 +202,7 @@ export function Navbar() {
               <a
                 href={SITE_CONFIG.resumePath}
                 download="Rashiq_Ashfaq_Resume.pdf"
-                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200"
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#8EB69B]/40 bg-[#163832]/75 px-4 py-2.5 text-sm font-semibold text-[#DAF1DE]"
               >
                 <Download className="h-4 w-4" />
                 Download Resume

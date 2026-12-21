@@ -48,17 +48,17 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
             >
-              <p className="font-[family-name:var(--font-jetbrains-mono)] text-xs sm:text-sm uppercase tracking-[0.22em] text-cyan-300 mb-2">
+              <p className="font-[family-name:var(--font-jetbrains-mono)] text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8EB69B] mb-2">
                 {SITE_CONFIG.name}
               </p>
               <p className="text-sm sm:text-base font-medium text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1 mb-5">
                 <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-                  <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#8EB69B]" />
                   {SITE_CONFIG.role}
                 </span>
-                <span className="text-slate-600 hidden sm:inline">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-400 text-sm">
-                  <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                <span className="text-[#235347] hidden sm:inline">•</span>
+                <span className="inline-flex items-center gap-1 text-[#8EB69B] text-sm">
+                  <MapPin className="h-3.5 w-3.5 text-[#8EB69B]/70" />
                   {SITE_CONFIG.location}
                 </span>
               </p>
@@ -96,7 +96,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollTo("projects")}
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/35 transition-all hover:shadow-cyan-500/30 hover:scale-[1.02] cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#235347] via-[#4E8A74] to-[#8EB69B] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#051F20]/70 transition-all hover:shadow-[#8EB69B]/25 hover:scale-[1.02] cursor-pointer"
               >
                 Explore My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -105,7 +105,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollTo("contact")}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all hover:border-cyan-400/50 hover:bg-slate-800/80 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/35 bg-[#163832]/70 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all hover:border-[#8EB69B]/65 hover:bg-[#235347] cursor-pointer"
               >
                 Let&apos;s Connect
               </button>
@@ -113,7 +113,7 @@ export function Hero() {
               <a
                 href={SITE_CONFIG.resumePath}
                 download="Rashiq_Ashfaq_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition-all hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/40 bg-[#163832]/75 px-5 py-3 text-sm font-semibold text-[#DAF1DE] transition-all hover:border-[#DAF1DE]/60 hover:bg-[#235347] hover:text-white"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
@@ -127,7 +127,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.42 }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-slate-500 mr-1">
+              <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#8EB69B]/70 mr-1">
                 Connect
               </span>
               <a
@@ -135,7 +135,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rashiq Ashfaq on LinkedIn"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-blue-400/50 hover:text-blue-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#235347]/90 bg-[#163832]/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-[#8EB69B]/55 hover:text-[#8EB69B]"
               >
                 <Linkedin className="h-4 w-4" />
                 LinkedIn
@@ -143,7 +143,7 @@ export function Hero() {
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 aria-label="Send email to Rashiq Ashfaq"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-cyan-400/50 hover:text-cyan-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#235347]/90 bg-[#163832]/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-[#8EB69B]/65 hover:text-[#8EB69B]"
               >
                 <Mail className="h-4 w-4" />
                 Email
@@ -154,7 +154,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rashiq Ashfaq on GitHub"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-violet-400/50 hover:text-violet-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#235347]/90 bg-[#163832]/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:border-[#8EB69B]/55 hover:text-[#DAF1DE]"
                 >
                   <Github className="h-4 w-4" />
                   GitHub

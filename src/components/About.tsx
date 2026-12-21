@@ -40,7 +40,7 @@ export function About() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8"
           >
-            <div className="inline-flex items-center gap-2 rounded-lg bg-blue-500/10 border border-blue-400/25 px-3 py-1 text-xs font-medium text-blue-300 mb-5">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-[#163832]/75 border border-[#8EB69B]/30 px-3 py-1 text-xs font-medium text-[#8EB69B] mb-5">
               <Target className="h-3.5 w-3.5" />
               Profile &amp; Career Focus
             </div>
@@ -52,8 +52,8 @@ export function About() {
                 data preprocessing, feature engineering, and AI-powered application development.
               </p>
               <p>
-                My toolkit spans <span className="text-cyan-300 font-medium">Python</span>, Scikit-learn,
-                LLM-based applications, <span className="text-cyan-300 font-medium">FastAPI</span>, SQL,
+                My toolkit spans <span className="text-[#8EB69B] font-medium">Python</span>, Scikit-learn,
+                LLM-based applications, <span className="text-[#8EB69B] font-medium">FastAPI</span>, SQL,
                 MongoDB, Apache Druid, and modern data visualization technologies.
               </p>
               <p>
@@ -72,15 +72,15 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4"
+                  className="rounded-2xl border border-[#235347]/85 bg-[#0B2B26]/70 p-4"
                 >
                   <p className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-white">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-cyan-300 uppercase tracking-wide">
+                  <p className="mt-1 text-xs font-semibold text-[#8EB69B] uppercase tracking-wide">
                     {stat.label}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-400 leading-snug">
+                  <p className="mt-0.5 text-[11px] text-[#8EB69B] leading-snug">
                     {stat.subtext}
                   </p>
                 </motion.div>
@@ -104,13 +104,13 @@ export function About() {
                     isWide ? "sm:col-span-2" : ""
                   }`}
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 via-cyan-500/15 to-violet-500/20 border border-cyan-400/25 text-cyan-300 mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#235347]/65 via-[#163832]/75 to-[#8EB69B]/20 border border-[#8EB69B]/35 text-[#8EB69B] mb-4">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-[#8EB69B]">
                     {item.description}
                   </p>
                 </motion.div>

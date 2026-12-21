@@ -20,8 +20,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "linear-gradient(135deg, #050811 0%, #0b1430 50%, #140f2d 100%)",
-          color: "#f8fafc",
+            "linear-gradient(135deg, #051F20 0%, #0B2B26 42%, #163832 72%, #235347 100%)",
+          color: "#DAF1DE",
           fontFamily: "sans-serif",
         }}
       >
@@ -37,13 +37,13 @@ export default function OpenGraphImage() {
               width: "56px",
               height: "56px",
               borderRadius: "16px",
-              background: "linear-gradient(135deg, #3b82f6, #22d3ee, #8b5cf6)",
+              background: "linear-gradient(135deg, #8EB69B, #DAF1DE)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "24px",
               fontWeight: 700,
-              color: "#050811",
+              color: "#051F20",
             }}
           >
             RA
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               fontSize: "20px",
               letterSpacing: "0.2em",
               textTransform: "uppercase",
-              color: "#67e8f9",
+              color: "#8EB69B",
             }}
           >
             Personal Portfolio
@@ -67,6 +67,7 @@ export default function OpenGraphImage() {
               fontWeight: 800,
               letterSpacing: "-0.03em",
               lineHeight: 1.05,
+              color: "#DAF1DE",
             }}
           >
             Rashiq Ashfaq
@@ -75,7 +76,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "34px",
               fontWeight: 600,
-              color: "#38bdf8",
+              color: "#8EB69B",
             }}
           >
             Data Scientist | AI/ML Engineer
@@ -83,7 +84,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "24px",
-              color: "#cbd5e1",
+              color: "#CBE4D2",
               maxWidth: "820px",
               lineHeight: 1.4,
             }}
@@ -97,8 +98,8 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: "20px",
-            color: "#94a3b8",
-            borderTop: "1px solid rgba(148,163,184,0.22)",
+            color: "#8EB69B",
+            borderTop: "1px solid rgba(142,182,155,0.28)",
             paddingTop: "24px",
           }}
         >

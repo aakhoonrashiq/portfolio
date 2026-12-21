@@ -9,42 +9,42 @@ const FLOATING_BADGES = [
     label: "Python",
     icon: Code2,
     position: "top-6 left-4 sm:left-2",
-    color: "text-cyan-300 border-cyan-400/30 bg-cyan-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/40 bg-[#0B2B26]/85",
     delay: 0,
   },
   {
     label: "LLMs & AI",
     icon: Sparkles,
     position: "top-14 right-2 sm:right-0",
-    color: "text-violet-300 border-violet-400/30 bg-violet-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/40 bg-[#163832]/85",
     delay: 0.6,
   },
   {
     label: "Scikit-learn",
     icon: Brain,
     position: "bottom-20 left-0 sm:-left-2",
-    color: "text-blue-300 border-blue-400/30 bg-blue-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/35 bg-[#235347]/80",
     delay: 1.1,
   },
   {
     label: "SQL & MongoDB",
     icon: Database,
     position: "bottom-8 right-2 sm:right-4",
-    color: "text-emerald-300 border-emerald-400/30 bg-emerald-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/40 bg-[#0B2B26]/85",
     delay: 1.6,
   },
   {
     label: "FastAPI",
     icon: Terminal,
     position: "top-1/2 -left-2 sm:-left-5 -translate-y-1/2",
-    color: "text-sky-300 border-sky-400/30 bg-sky-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/35 bg-[#163832]/85",
     delay: 2.0,
   },
   {
     label: "ML Pipelines",
     icon: Cpu,
     position: "top-1/2 -right-2 sm:-right-4 -translate-y-1/2",
-    color: "text-indigo-300 border-indigo-400/30 bg-indigo-950/50",
+    color: "text-[#DAF1DE] border-[#8EB69B]/35 bg-[#235347]/80",
     delay: 2.4,
   },
 ];
@@ -107,7 +107,6 @@ export function NeuralCanvas() {
       tick += 0.015;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle concentric neural rings
       const cx = width / 2;
       const cy = height / 2;
       const maxR = Math.min(width, height) * 0.42;
@@ -115,14 +114,13 @@ export function NeuralCanvas() {
       for (let i = 1; i <= 3; i++) {
         ctx.beginPath();
         ctx.arc(cx, cy, (maxR / 3) * i, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 - i * 0.025})`;
+        ctx.strokeStyle = `rgba(142, 182, 155, ${0.18 - i * 0.035})`;
         ctx.lineWidth = 1;
         ctx.setLineDash(i === 2 ? [4, 6] : []);
         ctx.stroke();
         ctx.setLineDash([]);
       }
 
-      // Update nodes
       for (const n of nodes) {
         if (!prefersReduced) {
           n.x += n.vx;
@@ -132,7 +130,6 @@ export function NeuralCanvas() {
         }
       }
 
-      // Draw edges
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
@@ -141,10 +138,10 @@ export function NeuralCanvas() {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 105) {
-            const alpha = (1 - dist / 105) * 0.36;
+            const alpha = (1 - dist / 105) * 0.42;
             const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-            grad.addColorStop(0, `rgba(96, 165, 250, ${alpha})`);
-            grad.addColorStop(1, `rgba(167, 139, 250, ${alpha})`);
+            grad.addColorStop(0, `rgba(142, 182, 155, ${alpha})`);
+            grad.addColorStop(1, `rgba(218, 241, 222, ${alpha})`);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -155,18 +152,17 @@ export function NeuralCanvas() {
         }
       }
 
-      // Draw nodes
-      const colors = ["#38bdf8", "#818cf8", "#c084fc"];
+      const colors = ["#DAF1DE", "#8EB69B", "#4E8A74"];
       for (const n of nodes) {
         const pulse = prefersReduced ? 1 : 0.85 + Math.sin(tick * 2 + n.x * 0.05) * 0.2;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r * pulse * 2.2, 0, Math.PI * 2);
         ctx.fillStyle =
           n.layer === 0
-            ? "rgba(56, 189, 248, 0.14)"
+            ? "rgba(218, 241, 222, 0.14)"
             : n.layer === 1
-            ? "rgba(129, 140, 248, 0.14)"
-            : "rgba(192, 132, 252, 0.14)";
+            ? "rgba(142, 182, 155, 0.18)"
+            : "rgba(35, 83, 71, 0.28)";
         ctx.fill();
 
         ctx.beginPath();
@@ -191,11 +187,11 @@ export function NeuralCanvas() {
   return (
     <div className="relative mx-auto w-full max-w-[490px] aspect-square flex items-center justify-center">
       {/* Glow core */}
-      <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-blue-600/20 via-cyan-500/15 to-violet-600/25 blur-3xl" />
+      <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#235347]/40 via-[#8EB69B]/20 to-[#DAF1DE]/15 blur-3xl" />
 
       {/* Outer glass frame */}
-      <div className="relative h-full w-full rounded-[2rem] border border-slate-700/40 bg-slate-950/50 backdrop-blur-xl p-3 shadow-2xl shadow-blue-950/40">
-        <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] border border-slate-800/80 bg-[#040711]/90">
+      <div className="relative h-full w-full rounded-[2rem] border border-[#8EB69B]/25 bg-[#0B2B26]/65 backdrop-blur-xl p-3 shadow-2xl shadow-black/45">
+        <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] border border-[#235347]/80 bg-[#051F20]/95">
           <canvas
             ref={canvasRef}
             className="h-full w-full block"
@@ -204,26 +200,26 @@ export function NeuralCanvas() {
 
           {/* Center AI core indicator */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="relative flex flex-col items-center justify-center rounded-2xl border border-cyan-400/35 bg-[#070d1f]/85 px-5 py-3.5 backdrop-blur-md shadow-[0_0_40px_rgba(34,211,238,0.22)]">
+            <div className="relative flex flex-col items-center justify-center rounded-2xl border border-[#8EB69B]/45 bg-[#0B2B26]/90 px-5 py-3.5 backdrop-blur-md shadow-[0_0_40px_rgba(142,182,155,0.22)]">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-widest text-cyan-300">
+                <span className="h-2 w-2 rounded-full bg-[#DAF1DE] animate-pulse" />
+                <span className="font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-widest text-[#8EB69B]">
                   AI Engine
                 </span>
               </div>
-              <span className="mt-1 font-[family-name:var(--font-space-grotesk)] text-base font-bold text-white tracking-tight">
+              <span className="mt-1 font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#DAF1DE] tracking-tight">
                 Data → Insight
               </span>
             </div>
           </div>
 
           {/* Bottom live status strip */}
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/80 px-3 py-2 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
+          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-[#235347]/80 bg-[#0B2B26]/85 px-3 py-2 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
             <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DAF1DE]" />
               neural_pipeline.py
             </span>
-            <span className="text-cyan-300">Active</span>
+            <span className="text-[#DAF1DE]">Active</span>
           </div>
         </div>
       </div>
@@ -251,7 +247,7 @@ export function NeuralCanvas() {
             }}
             className={`absolute hidden sm:flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium backdrop-blur-md shadow-lg shadow-black/40 ${badge.color} ${badge.position}`}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon className="h-3.5 w-3.5 text-[#8EB69B]" />
             <span>{badge.label}</span>
           </motion.div>
         );

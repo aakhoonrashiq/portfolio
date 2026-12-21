@@ -44,8 +44,8 @@ export function Skills() {
             onClick={() => setSelectedId("all")}
             className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               selectedId === "all"
-                ? "bg-gradient-to-r from-blue-600/35 via-cyan-500/30 to-violet-600/35 border border-cyan-400/40 text-white"
-                : "border border-slate-800 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-gradient-to-r from-[#235347]/80 via-[#163832]/85 to-[#235347]/80 border border-[#8EB69B]/55 text-white"
+                : "border border-[#235347]/90 bg-[#0B2B26]/60 text-[#8EB69B] hover:text-[#DAF1DE] hover:border-[#8EB69B]/35"
             }`}
           >
             All Skills
@@ -60,8 +60,8 @@ export function Skills() {
                 onClick={() => setSelectedId(cat.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-blue-600/35 via-cyan-500/30 to-violet-600/35 border border-cyan-400/40 text-white"
-                    : "border border-slate-800 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                    ? "bg-gradient-to-r from-[#235347]/80 via-[#163832]/85 to-[#235347]/80 border border-[#8EB69B]/55 text-white"
+                    : "border border-[#235347]/90 bg-[#0B2B26]/60 text-[#8EB69B] hover:text-[#DAF1DE] hover:border-[#8EB69B]/35"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -89,14 +89,14 @@ export function Skills() {
                   }`}
                 >
                   <div className="flex items-start gap-3.5 mb-5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 via-cyan-500/15 to-violet-500/20 border border-cyan-400/25 text-cyan-300">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#235347]/65 via-[#163832]/75 to-[#8EB69B]/20 border border-[#8EB69B]/35 text-[#8EB69B]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-white">
                         {cat.label}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                      <p className="text-xs sm:text-sm text-[#8EB69B] mt-0.5">
                         {cat.description}
                       </p>
                     </div>
@@ -106,15 +106,15 @@ export function Skills() {
                     {cat.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="group rounded-xl border border-slate-800/80 bg-slate-950/60 px-3 py-2.5 transition-all hover:border-cyan-400/40 hover:bg-slate-900/80"
+                        className="group rounded-xl border border-[#235347]/85 bg-[#0B2B26]/70 px-3 py-2.5 transition-all hover:border-[#8EB69B]/55 hover:bg-[#163832]/90"
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-cyan-200 transition-colors">
+                          <span className="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-[#DAF1DE] transition-colors">
                             {skill.name}
                           </span>
-                          <Sparkles className="h-3 w-3 text-cyan-400/40 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                          <Sparkles className="h-3 w-3 text-[#8EB69B]/50 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                         </div>
-                        <p className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-slate-500 mt-0.5">
+                        <p className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]/70 mt-0.5">
                           {skill.note}
                         </p>
                       </div>

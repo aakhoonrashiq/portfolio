@@ -22,7 +22,7 @@ import {
 import { downloadResumePdf } from "@/lib/resume-pdf";
 
 const inputClass =
-  "w-full rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400/60 focus:outline-none focus:ring-1 focus:ring-cyan-400/40 transition-colors";
+  "w-full rounded-xl border border-[#235347]/90 bg-[#0B2B26]/80 px-3.5 py-2.5 text-sm text-white placeholder-[#8EB69B]/55 focus:border-[#DAF1DE]/60 focus:outline-none focus:ring-1 focus:ring-[#8EB69B]/35 transition-colors";
 
 const labelClass = "block text-xs font-medium text-slate-300 mb-1.5";
 
@@ -151,15 +151,15 @@ export default function ResumeBuilderPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050811] text-slate-100">
+    <div className="relative min-h-screen bg-[#051F20] text-slate-100">
       <BackgroundEffects />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#050811]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#235347]/85 bg-[#051F20]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-[#8EB69B] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
@@ -168,9 +168,9 @@ export default function ResumeBuilderPage() {
             <button
               type="button"
               onClick={fillSample}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#8EB69B]/35 bg-[#163832]/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-[#8EB69B]/65 hover:text-[#DAF1DE] transition-colors cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+              <Sparkles className="h-3.5 w-3.5 text-[#8EB69B]" />
               Fill Sample
             </button>
           </div>
@@ -179,14 +179,14 @@ export default function ResumeBuilderPage() {
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-cyan-300 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/35 bg-[#163832]/75 px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#8EB69B] mb-4">
             <FileText className="h-3.5 w-3.5" />
             For Every Field &amp; Profession
           </div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Build Your <span className="text-gradient-animated">Resume</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#8EB69B] leading-relaxed">
             Anyone from any field — engineering, healthcare, business, finance, marketing, design, education, or students — can create and download a clean, ATS-friendly PDF resume in minutes.
           </p>
         </div>
@@ -317,7 +317,7 @@ export default function ResumeBuilderPage() {
                 <button
                   type="button"
                   onClick={addExperience}
-                  className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#8EB69B]/40 bg-[#163832]/75 px-2.5 py-1 text-xs font-medium text-[#DAF1DE] hover:bg-[#235347] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Role
                 </button>
@@ -326,10 +326,10 @@ export default function ResumeBuilderPage() {
                 {form.experiences.map((exp, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 space-y-3"
+                    className="rounded-xl border border-[#235347]/90 bg-[#0B2B26]/60 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
+                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
                         Role #{idx + 1}
                       </span>
                       {form.experiences.length > 1 && (
@@ -444,7 +444,7 @@ export default function ResumeBuilderPage() {
                 <button
                   type="button"
                   onClick={addProject}
-                  className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#8EB69B]/40 bg-[#163832]/75 px-2.5 py-1 text-xs font-medium text-[#DAF1DE] hover:bg-[#235347] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Item
                 </button>
@@ -453,10 +453,10 @@ export default function ResumeBuilderPage() {
                 {form.projects.map((proj, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 space-y-3"
+                    className="rounded-xl border border-[#235347]/90 bg-[#0B2B26]/60 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
+                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
                         Item #{idx + 1}
                       </span>
                       {form.projects.length > 1 && (
@@ -556,7 +556,7 @@ export default function ResumeBuilderPage() {
               <button
                 type="submit"
                 disabled={status.type === "submitting"}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/35 transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#235347] via-[#4E8A74] to-[#8EB69B] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#051F20]/70 transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
               >
                 {status.type === "submitting" ? (
                   <>
@@ -575,7 +575,7 @@ export default function ResumeBuilderPage() {
 
           {/* Live Preview Column */}
           <div className="xl:col-span-6 xl:sticky xl:top-24">
-            <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
+            <div className="mb-3 flex items-center justify-between text-xs text-[#8EB69B]">
               <span className="font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider">
                 Live Template Preview
               </span>
