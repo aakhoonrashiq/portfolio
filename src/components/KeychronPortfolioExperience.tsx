@@ -5,6 +5,12 @@ import Link from "next/link";
 import * as THREE from "three";
 import { DEFAULT_RESUME, exportResumeToPdf } from "@/lib/resume-export";
 
+// === KEYCAP LEGENDS (added) ===
+const ENABLE_LEGENDS = true;
+const LEGEND_LINE_1 = "RASHIQ ASHFAQ";
+const LEGEND_LINE_2 = "DATA SCIENTIST | AI ML ENGINEER";
+// === END KEYCAP LEGENDS ===
+
 interface CameraStop {
   p: number;
   rx: number;
@@ -244,9 +250,129 @@ export function KeychronPortfolioExperience() {
       off: THREE.Vector3;
       rot: THREE.Vector3;
       delay: number;
+      // === KEYCAP LEGENDS (added) ===
+      legendMat?: THREE.MeshBasicMaterial;
+      legendOrder?: number;
+      // === END KEYCAP LEGENDS ===
     }
     const keys: KeyEntry[] = [];
     let seed = 1;
+
+    // === KEYCAP LEGENDS (added) ===
+    const legendTextures: THREE.CanvasTexture[] = [];
+    const legendCache = new Map<string, THREE.CanvasTexture>();
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const legendPlaneGeo = new THREE.PlaneGeometry(0.66, 0.66);
+    if (ENABLE_LEGENDS) {
+      geometries.push(legendPlaneGeo);
+    }
+
+    const getLegendTexture = (char: string, isPipeAccent: boolean) => {
+      const cacheKey = `${char}_${isPipeAccent ? "accent" : "base"}`;
+      const hit = legendCache.get(cacheKey);
+      if (hit) return hit;
+
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, 512, 512);
+        ctx.font = "600 285px Manrope, Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        // Subtle 1px inner depth shadow for crisp legibility
+        ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+        ctx.fillStyle = isPipeAccent ? "#e8553a" : "#f4f4f2";
+        ctx.fillText(char, 256, 268);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAnisotropy;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.needsUpdate = true;
+
+      legendCache.set(cacheKey, tex);
+      legendTextures.push(tex);
+      return tex;
+    };
+
+    // Word-wrap helper so line 2 wraps cleanly across rows 3-4 (indices 2, 3, and 4 if needed)
+    const wrapIntoRows = (text: string, rowWidths: number[]): string[] => {
+      const words = text.trim().split(/\s+/);
+      const out: string[] = [];
+      let rowIdx = 0;
+      let current = "";
+      for (const word of words) {
+        const cap = rowWidths[rowIdx] ?? 14;
+        const candidate = current ? `${current} ${word}` : word;
+        if (candidate.length <= cap) {
+          current = candidate;
+        } else {
+          out.push(current);
+          rowIdx++;
+          if (rowIdx >= rowWidths.length) {
+            console.warn(
+              `[Keycap Legends] Text "${text}" exceeded available key row capacity.`
+            );
+            current = word.slice(0, cap);
+            break;
+          }
+          current = word;
+        }
+      }
+      if (current) out.push(current);
+      return out;
+    };
+
+    interface LegendAssignment {
+      char: string;
+      line: number;
+      order: number;
+    }
+    const legendMap = new Map<string, LegendAssignment>();
+    if (ENABLE_LEGENDS) {
+      let order = 0;
+      // Line 1 centered on row index 1 (second row from back)
+      const r1Len = rows[1].length;
+      const line1Str = LEGEND_LINE_1.slice(0, r1Len);
+      const start1 = Math.max(0, Math.floor((r1Len - line1Str.length) / 2));
+      for (let i = 0; i < line1Str.length; i++) {
+        const ch = line1Str[i];
+        if (ch !== " ") {
+          legendMap.set(`1-${start1 + i}`, { char: ch, line: 1, order: order++ });
+        }
+      }
+
+      // Line 2 wrapped cleanly across rows 2, 3, (and 4 if needed)
+      const wrapped = wrapIntoRows(LEGEND_LINE_2, [
+        rows[2].length,
+        rows[3].length,
+        rows[4].length,
+      ]);
+      wrapped.forEach((lineStr, offset) => {
+        const ri = 2 + offset;
+        if (ri >= rows.length - 1) return; // keep bottom spacebar row blank
+        const rLen = rows[ri].length;
+        const startC = Math.max(0, Math.floor((rLen - lineStr.length) / 2));
+        for (let i = 0; i < lineStr.length; i++) {
+          const ch = lineStr[i];
+          if (ch !== " ") {
+            legendMap.set(`${ri}-${startC + i}`, {
+              char: ch,
+              line: 2,
+              order: order++,
+            });
+          }
+        }
+      });
+    }
+    const totalLegendChars = Math.max(1, legendMap.size);
+    // === END KEYCAP LEGENDS ===
 
     rows.forEach((row, ri) => {
       const sum = row.reduce((a, b) => a + b, 0);
@@ -277,8 +403,38 @@ export function KeychronPortfolioExperience() {
         );
         const delay = clamp((home.x / W + 0.5) * 0.7 + seededRand(seed++) * 0.3);
 
+        // === KEYCAP LEGENDS (added) ===
+        let legendMat: THREE.MeshBasicMaterial | undefined;
+        let legendOrder: number | undefined;
+        let effectiveDelay = delay;
+        const assigned = ENABLE_LEGENDS ? legendMap.get(`${ri}-${ci}`) : undefined;
+        if (assigned) {
+          const isPipe = assigned.char === "|";
+          const tex = getLegendTexture(assigned.char, isPipe);
+          legendMat = new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: reduceMotion ? 1 : 0.35,
+            depthWrite: false,
+            toneMapped: false,
+          });
+          materials.push(legendMat);
+          const plane = new THREE.Mesh(legendPlaneGeo, legendMat);
+          // Keycap ExtrudeGeometry depth (0.55) + bevelThickness (0.08) = top face at y = 0.63
+          plane.position.set(0, 0.636, 0);
+          plane.rotation.x = -Math.PI / 2;
+          // Compensate for non-uniform keycap width scaling so letters never stretch
+          plane.scale.set(1 / w, 1, 1);
+          mesh.add(plane);
+
+          legendOrder = assigned.order;
+          // Reading-order stagger (Line 1 first, then Line 2)
+          effectiveDelay = clamp(assigned.order / totalLegendChars) * 0.85;
+        }
+        // === END KEYCAP LEGENDS ===
+
         kb.add(mesh);
-        keys.push({ mesh, home, tilt, off, rot, delay });
+        keys.push({ mesh, home, tilt, off, rot, delay: effectiveDelay, legendMat, legendOrder });
         x += w;
       });
     });
@@ -421,10 +577,27 @@ export function KeychronPortfolioExperience() {
       // Assemble scattered keycaps by ~40% scroll
       const ap = clamp(p / 0.4);
       for (const k of keys) {
-        const t = outCubic(clamp((ap - k.delay * 0.55) / 0.45));
+        const rawT = clamp((ap - k.delay * 0.55) / 0.45);
+        const t = outCubic(rawT);
+
+        // === KEYCAP LEGENDS (added) ===
+        let pressDip = 0;
+        if (ENABLE_LEGENDS && k.legendMat !== undefined) {
+          // Scroll-driven opacity 0.35 (flying) -> 1.0 (landed)
+          const landed = clamp((rawT - 0.72) / 0.28);
+          k.legendMat.opacity = reduceMotion ? 1 : 0.35 + landed * 0.65;
+          // Short scroll-driven key press micro-dip after landing (reversible)
+          if (!reduceMotion && rawT >= 0.98) {
+            const orderOffset = (k.legendOrder ?? 0) * 0.0022;
+            const pressPhase = clamp((p - 0.36 - orderOffset) / 0.025);
+            pressDip = Math.sin(pressPhase * Math.PI) * 0.08;
+          }
+        }
+        // === END KEYCAP LEGENDS ===
+
         k.mesh.position.set(
           k.home.x + k.off.x * (1 - t),
-          k.home.y + k.off.y * (1 - t),
+          k.home.y + k.off.y * (1 - t) - pressDip,
           k.home.z + k.off.z * (1 - t)
         );
         k.mesh.rotation.set(
@@ -497,6 +670,9 @@ export function KeychronPortfolioExperience() {
       document.removeEventListener("visibilitychange", onVisibility);
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
+      // === KEYCAP LEGENDS (added) ===
+      legendTextures.forEach((t) => t.dispose());
+      // === END KEYCAP LEGENDS ===
       envRT.dispose();
       pmrem.dispose();
       renderer.dispose();
@@ -601,6 +777,14 @@ export function KeychronPortfolioExperience() {
 
       {/* 8 Alternating Scroll Stages */}
       <main>
+        {/* === KEYCAP LEGENDS (added) === */}
+        <span
+          className="sr-only"
+          aria-label="Rashiq Ashfaq, Data Scientist | AI ML Engineer"
+        >
+          Rashiq Ashfaq, Data Scientist | AI ML Engineer
+        </span>
+        {/* === END KEYCAP LEGENDS === */}
         {/* 001 Hero */}
         <section className="kc-panel" id="p0" style={{ left: "4vw", top: "34vh" }}>
           <span className="kc-tag">001 / 008</span>
