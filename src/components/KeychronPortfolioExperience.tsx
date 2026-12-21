@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import * as THREE from "three";
+import { Menu, X } from "lucide-react";
 import { DEFAULT_RESUME, exportResumeToPdf } from "@/lib/resume-export";
 
 // === KEYCAP LEGENDS (added) ===
@@ -86,6 +87,7 @@ export function KeychronPortfolioExperience() {
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [expIdx, setExpIdx] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const data = DEFAULT_RESUME;
@@ -542,13 +544,38 @@ export function KeychronPortfolioExperience() {
       targetScroll = max > 0 ? clamp(window.scrollY / max) : 0;
     };
 
+    let kbScale = 1;
+    let camDistScale = 1;
+
     const onResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const aspect = w / Math.max(h, 1);
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
-      kb.scale.setScalar(w < 700 ? 0.64 : 1);
+
+      // Adaptive framing across phones, tablets, laptops, desktops & ultrawides
+      if (w < 400) {
+        kbScale = 0.48;
+        camDistScale = 1.18;
+      } else if (w < 560) {
+        kbScale = 0.56;
+        camDistScale = 1.12;
+      } else if (w < 700) {
+        kbScale = 0.64;
+        camDistScale = 1.06;
+      } else if (w < 1024) {
+        kbScale = 0.78;
+        camDistScale = 1.04;
+      } else if (w > 1800) {
+        kbScale = 1.08;
+        camDistScale = 0.96;
+      } else {
+        kbScale = 1;
+        camDistScale = 1;
+      }
+      kb.scale.setScalar(kbScale);
     };
 
     const onVisibility = () => {
@@ -620,19 +647,25 @@ export function KeychronPortfolioExperience() {
       plate.position.y = 0.45 - 10 * (1 - ct);
 
       kb.rotation.set(s.rx, s.ry, s.rz);
-      kb.position.set(s.x, s.y, 0);
-      camera.position.z = s.d;
+      const isCompact = window.innerWidth < 700;
+      kb.position.set(
+        isCompact ? s.x * 0.22 : s.x,
+        isCompact ? 1.9 + s.y * 0.25 : s.y,
+        0
+      );
+      camera.position.z = s.d * camDistScale;
 
       // Exploded single switch during Skills stage (0.55 -> 0.72)
       const swPresence = clamp((p - 0.53) / 0.04) * clamp((0.74 - p) / 0.04);
       if (swPresence > 0.01) {
         swGroup.visible = true;
         const swSplit = Math.sin(clamp((p - 0.53) / 0.21) * Math.PI);
-        swGroup.scale.setScalar(0.85 + swPresence * 0.5);
+        const swResponsive = window.innerWidth < 560 ? 0.68 : window.innerWidth < 700 ? 0.8 : 1;
+        swGroup.scale.setScalar((0.85 + swPresence * 0.5) * swResponsive);
         swGroup.rotation.set(0.32, p * 4.5, -0.08);
         swGroup.position.set(
-          window.innerWidth < 700 ? 0 : 4.4,
-          window.innerWidth < 700 ? 1.8 : 0.3,
+          isCompact ? 0 : 4.4,
+          isCompact ? 2.4 : 0.3,
           10.5
         );
         swTop.position.y = 0.48 + swSplit * 1.4;
@@ -691,6 +724,7 @@ export function KeychronPortfolioExperience() {
   }, []);
 
   const jumpTo = (fraction: number) => {
+    setMobileMenuOpen(false);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     window.scrollTo({ top: max * fraction, behavior: "smooth" });
   };
@@ -731,7 +765,7 @@ export function KeychronPortfolioExperience() {
       <canvas
         ref={canvasRef}
         aria-label="Scroll-assembled 3D 75% mechanical keyboard"
-        className="fixed inset-0 z-[1] h-full w-full block"
+        className="fixed inset-0 z-[1] h-[100dvh] w-full block touch-pan-y"
       />
 
       {webglUnavailable && (
@@ -740,23 +774,26 @@ export function KeychronPortfolioExperience() {
         </div>
       )}
 
-      {/* Fixed Header: logo "RASHIQ / AR" left; nav right */}
-      <header className="fixed top-0 left-0 right-0 z-[5] flex items-start justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em]">
+      {/* Fixed Header: logo left; nav + mobile menu right */}
+      <header
+        className="fixed top-0 left-0 right-0 z-[10] flex items-start justify-between px-[4vw] py-5 sm:py-6 text-[12px] tracking-[0.04em]"
+        style={{ paddingTop: "max(20px, env(safe-area-inset-top))" }}
+      >
         <button
           type="button"
           onClick={() => jumpTo(0)}
           className="text-left leading-[1.2] text-[#f4f4f2] cursor-pointer"
         >
-          <span className="block font-medium text-[15px] tracking-[0.02em]">
+          <span className="block font-medium text-[14px] sm:text-[15px] tracking-[0.02em]">
             Rashiq Ashfaq
           </span>
-          <span className="block text-[10px] font-light tracking-[0.08em] text-[#f4f4f2]/75">
+          <span className="block text-[9.5px] sm:text-[10px] font-light tracking-[0.08em] text-[#f4f4f2]/75">
             Data Scientist | AI ML Engineer
           </span>
         </button>
 
-        <div className="flex items-center gap-6">
-          <nav aria-label="Primary navigation" className="kc-nav flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-5">
+          <nav aria-label="Primary navigation" className="kc-nav flex items-center gap-4 lg:gap-6">
             <button type="button" onClick={() => jumpTo(0)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
               Home.
             </button>
@@ -779,12 +816,56 @@ export function KeychronPortfolioExperience() {
 
           <Link
             href="/resume-builder"
-            className="bg-[#e8553a] px-3.5 py-2 text-[11px] font-medium tracking-[0.06em] text-white hover:opacity-90 transition-opacity"
+            className="hidden sm:inline-block bg-[#e8553a] px-3.5 py-2 text-[11px] font-medium tracking-[0.06em] text-white hover:opacity-90 transition-opacity"
           >
             Build Resume
           </Link>
+
+          {/* Compact Mobile Menu Toggle (<= 700px) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            className="sm:hidden inline-flex h-9 w-9 items-center justify-center border border-white/25 bg-black/35 backdrop-blur-md text-white cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </header>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="sm:hidden fixed top-[68px] left-4 right-4 z-[12] border border-white/15 bg-[#0e0e10]/95 backdrop-blur-xl p-4 shadow-2xl">
+          <div className="flex flex-col gap-2 text-[13px]">
+            {[
+              { label: "Home.", frac: 0 },
+              { label: "About.", frac: 0.18 },
+              { label: "Experience.", frac: 0.32 },
+              { label: "Projects.", frac: 0.47 },
+              { label: "Skills.", frac: 0.61 },
+              { label: "Education.", frac: 0.73 },
+              { label: "Contact.", frac: 0.84 },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => jumpTo(item.frac)}
+                className="text-left py-2 border-b border-white/10 text-[#f4f4f2] hover:text-[#e8553a] cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
+            <Link
+              href="/resume-builder"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 bg-[#e8553a] px-4 py-2.5 text-center text-[12px] font-medium text-white"
+            >
+              Build Resume
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* 8 Alternating Scroll Stages */}
       <main>
@@ -992,12 +1073,12 @@ export function KeychronPortfolioExperience() {
       {/* Fixed Right-Edge Vertical Scroll Indicator */}
       <div
         aria-hidden="true"
-        className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-[6] flex flex-col items-center gap-2.5 rounded-full border border-white/15 bg-black/30 backdrop-blur-md px-2 py-3 shadow-lg"
+        className="pointer-events-none fixed right-2 sm:right-5 top-1/2 -translate-y-1/2 z-[6] flex flex-col items-center gap-2 sm:gap-2.5 rounded-full border border-white/15 bg-black/30 backdrop-blur-md px-1.5 sm:px-2 py-2.5 sm:py-3 shadow-lg"
       >
-        <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-[#f4f4f2]/85 [writing-mode:vertical-rl]">
+        <span className="text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.18em] text-[#f4f4f2]/85 [writing-mode:vertical-rl]">
           Scroll
         </span>
-        <span className="relative h-[112px] w-[3px] rounded-full bg-white/25 overflow-hidden block">
+        <span className="relative h-[78px] sm:h-[112px] w-[3px] rounded-full bg-white/25 overflow-hidden block">
           <i
             ref={progRef}
             className="absolute left-0 top-0 w-full h-0 rounded-full bg-[#e8553a] block"
@@ -1005,14 +1086,17 @@ export function KeychronPortfolioExperience() {
         </span>
         <span
           ref={pctTextRef}
-          className="text-[10px] font-medium tabular-nums text-[#f4f4f2]"
+          className="text-[9px] sm:text-[10px] font-medium tabular-nums text-[#f4f4f2]"
         >
           0%
         </span>
       </div>
 
       {/* Fixed Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em] pointer-events-none">
+      <footer
+        className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-4 sm:py-6 text-[12px] tracking-[0.04em] pointer-events-none"
+        style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}
+      >
         <button
           type="button"
           onClick={handleShare}
