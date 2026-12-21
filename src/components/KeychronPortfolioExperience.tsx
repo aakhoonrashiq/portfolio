@@ -19,7 +19,7 @@ interface CameraStop {
 const SCROLL_STOPS: CameraStop[] = [
   { p: 0.0, rx: 0.95, ry: -0.55, rz: 0.25, x: 0.0, y: 0.0, d: 34, dark: 0 },
   { p: 0.14, rx: 0.92, ry: -0.45, rz: 0.22, x: 3.8, y: -1.1, d: 30, dark: 0 },
-  { p: 0.28, rx: 1.08, ry: -0.18, rz: 0.06, x: 3.4, y: -0.9, d: 28, dark: 0 },
+  { p: 0.28, rx: 1.08, ry: -0.18, rz: 0.06, x: 5.6, y: -0.9, d: 29, dark: 0 },
   { p: 0.43, rx: 1.22, ry: -0.08, rz: 0.02, x: -2.2, y: -0.6, d: 25, dark: 0.65 },
   { p: 0.56, rx: 0.18, ry: 0.88, rz: 0.0, x: 0.0, y: 0.0, d: 23.5, dark: 1 },
   { p: 0.72, rx: 0.38, ry: -0.78, rz: 0.14, x: 2.0, y: -0.2, d: 28.5, dark: 0.45 },
@@ -474,7 +474,9 @@ export function KeychronPortfolioExperience() {
         const f = clamp((p - o.a) / 0.028) * clamp((o.b - p) / 0.028);
         o.el.style.opacity = String(f);
         o.el.style.transform = `translateY(${(1 - f) * 18}px)`;
-        o.el.style.pointerEvents = f > 0.35 ? "auto" : "none";
+        const active = f > 0.2;
+        o.el.style.pointerEvents = active ? "auto" : "none";
+        o.el.style.zIndex = active ? "6" : "3";
       }
 
       if (progRef.current) {
@@ -614,33 +616,44 @@ export function KeychronPortfolioExperience() {
         </section>
 
         {/* 003 Experience (4 roles interactive switcher) */}
-        <section className="kc-panel" id="p2" style={{ left: "4vw", top: "24vh", maxWidth: "430px" }}>
+        <section className="kc-panel" id="p2" style={{ left: "4vw", top: "20vh", maxWidth: "430px" }}>
           <span className="kc-tag">003 / 008</span>
           <h2>Experience.</h2>
-          <div className="mt-3 flex flex-wrap gap-1.5 pointer-events-auto">
-            {data.experience.map((e, idx) => (
-              <button
-                key={`${e.company}-${e.period}`}
-                type="button"
-                onClick={() => setExpIdx(idx)}
-                className={`px-2 py-1 text-[10px] uppercase tracking-[0.08em] border cursor-pointer transition-colors ${
-                  idx === expIdx
-                    ? "border-[#e8553a] bg-[#e8553a] text-white"
-                    : "border-white/30 text-white/80 hover:border-white"
-                }`}
-              >
-                {e.company.split(",")[0]}
-              </button>
-            ))}
+          <div className="mt-3 flex flex-wrap gap-1.5 relative z-10">
+            {data.experience.map((e, idx) => {
+              const shortLabel =
+                e.company.toLowerCase().includes("cetpa")
+                  ? e.role.toLowerCase().includes("web")
+                    ? "CETPA · Web (2025)"
+                    : "CETPA · Python (2024)"
+                  : e.company.split(",")[0];
+              return (
+                <button
+                  key={`${e.company}-${e.period}`}
+                  type="button"
+                  onClick={() => setExpIdx(idx)}
+                  aria-pressed={idx === expIdx}
+                  className={`px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] border cursor-pointer transition-colors ${
+                    idx === expIdx
+                      ? "border-[#e8553a] bg-[#e8553a] text-white"
+                      : "border-white/30 bg-black/35 text-white/85 hover:border-white hover:bg-black/55"
+                  }`}
+                >
+                  {shortLabel}
+                </button>
+              );
+            })}
           </div>
-          <div className="mt-3 text-[12px] leading-relaxed text-[#f4f4f2]/90">
-            <p className="font-medium text-white !mt-0">
+          <div className="mt-3 border border-white/15 bg-[#0e0e10]/82 backdrop-blur-md p-4 text-[12px] leading-relaxed text-[#f4f4f2]/95 shadow-xl">
+            <p className="font-medium text-white !mt-0 text-[13px]">
               {activeExp.role} — {activeExp.company}
             </p>
-            <span className="block text-[11px] opacity-65 mt-0.5">{activeExp.period}</span>
-            <ul className="mt-2 space-y-1 text-[11.5px] font-light opacity-85 list-disc list-inside max-h-[28vh] overflow-y-auto pr-1 pointer-events-auto">
+            <span className="block text-[11px] text-[#e8553a] mt-0.5 font-medium">
+              {activeExp.period}
+            </span>
+            <ul className="mt-2.5 space-y-1.5 text-[11.5px] font-light text-white/88 list-disc list-inside">
               {activeExp.bullets.map((b, bi) => (
-                <li key={bi}>{b}</li>
+                <li key={bi} className="leading-snug">{b}</li>
               ))}
             </ul>
           </div>
