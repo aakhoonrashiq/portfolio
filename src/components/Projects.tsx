@@ -69,7 +69,11 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.65 }}
-              className="py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+              className={`relative py-14 md:py-20 px-4 sm:px-6 -mx-4 sm:-mx-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center transition-colors duration-700 ${
+                idx === 0
+                  ? "bg-[radial-gradient(ellipse_at_70%_50%,rgba(200,62,55,0.10),rgba(5,5,5,0.96)_62%)]"
+                  : ""
+              }`}
             >
               {/* Text Column */}
               <div
