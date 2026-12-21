@@ -1,22 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 
-const HeroMechanicalScene = dynamic(
-  () => import("./HeroMechanicalScene").then((m) => m.HeroMechanicalScene),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] items-center justify-center">
-        <span className="h-2 w-2 rounded-full bg-[#C83E37] animate-pulse" />
-      </div>
-    ),
-  }
-);
+import { KeyboardHeroSequence } from "./KeyboardHeroSequence";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -101,16 +90,9 @@ export function Hero() {
           </p>
         </div>
 
-        {/* CENTER COLUMN: Prominent Floating 3D Industrial Centerpiece */}
+        {/* CENTER COLUMN: Animated Keyboard Sequence */}
         <div className="hero-3d-wrap lg:col-span-5 relative order-2">
-          <div className="relative">
-            {/* Soft radial halo behind 3D sculpture */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(242,240,236,0.06)_0%,transparent_70%)]"
-            />
-            <HeroMechanicalScene />
-          </div>
+          <KeyboardHeroSequence />
         </div>
 
         {/* RIGHT COLUMN: Supporting details, focus metadata, and CTAs */}
@@ -167,7 +149,7 @@ export function Hero() {
           <ArrowDown className="h-3.5 w-3.5 text-[#C83E37] transition-transform group-hover:translate-y-0.5" />
           Scroll to explore
         </button>
-        <span className="hidden sm:inline">Fig. 01 — Interactive 3D System Core</span>
+        <span className="hidden sm:inline">Fig. 01 — Keyboard Sequence</span>
         <span>001 / 006</span>
       </div>
     </section>
