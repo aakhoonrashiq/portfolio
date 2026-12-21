@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import * as THREE from "three";
-import { SITE_CONFIG } from "@/lib/data";
+import { DEFAULT_RESUME, exportResumeToPdf } from "@/lib/resume-export";
 
 interface CameraStop {
   p: number;
@@ -13,24 +13,29 @@ interface CameraStop {
   x: number;
   y: number;
   d: number;
-  dark?: number;
+  dark: number;
 }
 
 const SCROLL_STOPS: CameraStop[] = [
   { p: 0.0, rx: 0.95, ry: -0.55, rz: 0.25, x: 0.0, y: 0.0, d: 34, dark: 0 },
-  { p: 0.22, rx: 0.95, ry: -0.5, rz: 0.3, x: 4.5, y: -1.5, d: 30, dark: 0 },
-  { p: 0.45, rx: 1.18, ry: -0.15, rz: 0.05, x: 3.0, y: -1.0, d: 26.5, dark: 0 },
-  { p: 0.62, rx: 0.16, ry: 0.85, rz: 0.0, x: 0.0, y: 0.0, d: 23.5, dark: 1 },
-  { p: 0.8, rx: 0.36, ry: -0.75, rz: 0.12, x: 1.8, y: -0.2, d: 29, dark: 0.28 },
-  { p: 1.0, rx: 0.55, ry: -0.2, rz: -1.0, x: -3.4, y: 0.0, d: 33, dark: 0 },
+  { p: 0.14, rx: 0.92, ry: -0.45, rz: 0.22, x: 3.8, y: -1.1, d: 30, dark: 0 },
+  { p: 0.28, rx: 1.08, ry: -0.18, rz: 0.06, x: 3.4, y: -0.9, d: 28, dark: 0 },
+  { p: 0.43, rx: 1.22, ry: -0.08, rz: 0.02, x: -2.2, y: -0.6, d: 25, dark: 0.65 },
+  { p: 0.56, rx: 0.18, ry: 0.88, rz: 0.0, x: 0.0, y: 0.0, d: 23.5, dark: 1 },
+  { p: 0.72, rx: 0.38, ry: -0.78, rz: 0.14, x: 2.0, y: -0.2, d: 28.5, dark: 0.45 },
+  { p: 0.86, rx: 0.46, ry: -0.35, rz: -0.45, x: -2.4, y: 0.2, d: 31, dark: 0.1 },
+  { p: 1.0, rx: 0.55, ry: -0.2, rz: -0.92, x: -3.2, y: 0.0, d: 33.5, dark: 0 },
 ];
 
 const PANEL_RANGES: Array<{ id: string; a: number; b: number }> = [
-  { id: "p0", a: 0.0, b: 0.19 },
-  { id: "p1", a: 0.19, b: 0.39 },
-  { id: "p2", a: 0.43, b: 0.6 },
-  { id: "p3", a: 0.63, b: 0.81 },
-  { id: "p4", a: 0.84, b: 1.01 },
+  { id: "p0", a: 0.0, b: 0.125 },
+  { id: "p1", a: 0.125, b: 0.25 },
+  { id: "p2", a: 0.25, b: 0.4 },
+  { id: "p3", a: 0.4, b: 0.55 },
+  { id: "p4", a: 0.55, b: 0.68 },
+  { id: "p5", a: 0.68, b: 0.78 },
+  { id: "p6", a: 0.78, b: 0.89 },
+  { id: "p7", a: 0.89, b: 1.02 },
 ];
 
 const BG_LIGHT_A = [74, 74, 76]; // #4a4a4c
@@ -50,7 +55,7 @@ function sampleStop(p: number) {
   const a = SCROLL_STOPS[i];
   const b = SCROLL_STOPS[i + 1];
   const t = smoothstep(clamp((p - a.p) / (b.p - a.p)));
-  const lerp = (k: keyof CameraStop) => (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * t;
+  const lerp = (k: keyof CameraStop) => a[k] + (b[k] - a[k]) * t;
   return {
     rx: lerp("rx"),
     ry: lerp("ry"),
@@ -67,17 +72,16 @@ function seededRand(seed: number) {
   return x - Math.floor(x);
 }
 
-/**
- * Full-viewport fixed Three.js 75% mechanical keyboard + hot-swappable exploded
- * switch experience driven by a 700vh scroll with 0.075 lerp damping.
- */
 export function KeychronPortfolioExperience() {
   const bgRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progRef = useRef<HTMLElement | null>(null);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [expIdx, setExpIdx] = useState(0);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
+
+  const data = DEFAULT_RESUME;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -114,11 +118,10 @@ export function KeychronPortfolioExperience() {
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
     camera.position.set(0, 0, 34);
 
-    // Track disposable resources
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
 
-    // Studio IBL environment via PMREMGenerator (softboxes)
+    // Studio IBL softboxes via PMREMGenerator
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
     const envShellGeo = new THREE.SphereGeometry(50, 32, 16);
@@ -128,7 +131,14 @@ export function KeychronPortfolioExperience() {
     });
     envScene.add(new THREE.Mesh(envShellGeo, envShellMat));
 
-    const addSoftbox = (w: number, h: number, x: number, y: number, z: number, intensity: number) => {
+    const addSoftbox = (
+      w: number,
+      h: number,
+      x: number,
+      y: number,
+      z: number,
+      intensity: number
+    ) => {
       const g = new THREE.PlaneGeometry(w, h);
       const m = new THREE.MeshBasicMaterial({
         color: new THREE.Color(intensity, intensity, intensity),
@@ -150,7 +160,7 @@ export function KeychronPortfolioExperience() {
     geometries.push(envShellGeo);
     materials.push(envShellMat);
 
-    // Lighting: one shadow-casting key directional light + ambient fill
+    // Lighting
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
     keyLight.position.set(6, 14, 10);
     keyLight.castShadow = true;
@@ -164,8 +174,7 @@ export function KeychronPortfolioExperience() {
     keyLight.shadow.camera.far = 52;
     keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.02;
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.28);
-    scene.add(keyLight, ambientLight);
+    scene.add(keyLight, new THREE.AmbientLight(0xffffff, 0.28));
 
     // Bevelled rounded keycap geometry
     function createKeycapGeometry() {
@@ -212,7 +221,7 @@ export function KeychronPortfolioExperience() {
     geometries.push(capGeo);
     materials.push(matKey, matAccent);
 
-    // 75% mechanical keyboard (6 rows, 16 units wide)
+    // 75% mechanical keyboard (6 rows, 16u wide)
     const kb = new THREE.Group();
     scene.add(kb);
 
@@ -243,7 +252,8 @@ export function KeychronPortfolioExperience() {
       const sum = row.reduce((a, b) => a + b, 0);
       let x = 0;
       row.forEach((w, ci) => {
-        const isAccent = (ri === 0 && ci === 0) || (ri === 3 && ci === row.length - 2);
+        const isAccent =
+          (ri === 0 && ci === 0) || (ri === 3 && ci === row.length - 2);
         const mesh = new THREE.Mesh(capGeo, isAccent ? matAccent : matKey);
         mesh.scale.set(w, 1, 1);
         mesh.castShadow = true;
@@ -273,7 +283,7 @@ export function KeychronPortfolioExperience() {
       });
     });
 
-    // Aluminum metallic case + black mounting plate + contact shadow plane
+    // Aluminum case + black plate + contact shadow plane
     const caseGeo = new THREE.BoxGeometry(W + 0.9, 0.7, 6 * U + 0.9);
     const caseMat = new THREE.MeshPhysicalMaterial({
       color: 0x0e0e10,
@@ -289,28 +299,25 @@ export function KeychronPortfolioExperience() {
     const plateMat = new THREE.MeshStandardMaterial({
       color: 0x050506,
       roughness: 0.8,
-      metalness: 0.2,
     });
     const plate = new THREE.Mesh(plateGeo, plateMat);
     plate.position.y = 0.45;
     plate.receiveShadow = true;
     kb.add(plate);
 
-    // Contact shadow plane beneath the keyboard
-    const shadowPlaneGeo = new THREE.PlaneGeometry(42, 42);
-    const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.26 });
-    const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+    const shadowGeo = new THREE.PlaneGeometry(42, 42);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.25 });
+    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
     shadowPlane.position.y = -4.2;
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
-    geometries.push(caseGeo, plateGeo, shadowPlaneGeo);
-    materials.push(caseMat, plateMat, shadowPlaneMat);
+    geometries.push(caseGeo, plateGeo, shadowGeo);
+    materials.push(caseMat, plateMat, shadowMat);
 
-    // Hot-swappable exploded single switch (transparent housing, red stem, black base, metal pins)
+    // Hot-swappable exploded single switch
     const swGroup = new THREE.Group();
-    swGroup.position.set(-4.2, -0.4, 8.5);
     swGroup.visible = false;
     scene.add(swGroup);
 
@@ -321,7 +328,6 @@ export function KeychronPortfolioExperience() {
       metalness: 0.15,
     });
     const swBase = new THREE.Mesh(swBaseGeo, swBaseMat);
-    swBase.castShadow = true;
 
     const swPinGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.72, 12);
     const swPinMat = new THREE.MeshStandardMaterial({
@@ -335,21 +341,20 @@ export function KeychronPortfolioExperience() {
     swPinR.position.set(0.32, -0.62, -0.18);
 
     const swStemGeo = new THREE.BoxGeometry(0.72, 0.68, 0.72);
-    const swStemCrossHGeo = new THREE.BoxGeometry(0.56, 0.34, 0.14);
-    const swStemCrossVGeo = new THREE.BoxGeometry(0.14, 0.34, 0.56);
+    const swStemHGeo = new THREE.BoxGeometry(0.56, 0.34, 0.14);
+    const swStemVGeo = new THREE.BoxGeometry(0.14, 0.34, 0.56);
     const swStemMat = new THREE.MeshPhysicalMaterial({
       color: 0xe8553a,
       roughness: 0.36,
-      metalness: 0.05,
       clearcoat: 0.4,
     });
     const swStem = new THREE.Group();
-    const swStemBody = new THREE.Mesh(swStemGeo, swStemMat);
-    const swCrossH = new THREE.Mesh(swStemCrossHGeo, swStemMat);
-    swCrossH.position.y = 0.48;
-    const swCrossV = new THREE.Mesh(swStemCrossVGeo, swStemMat);
-    swCrossV.position.y = 0.48;
-    swStem.add(swStemBody, swCrossH, swCrossV);
+    const sBody = new THREE.Mesh(swStemGeo, swStemMat);
+    const sH = new THREE.Mesh(swStemHGeo, swStemMat);
+    sH.position.y = 0.48;
+    const sV = new THREE.Mesh(swStemVGeo, swStemMat);
+    sV.position.y = 0.48;
+    swStem.add(sBody, sH, sV);
 
     const swTopGeo = new THREE.BoxGeometry(1.44, 0.54, 1.44);
     const swTopMat = new THREE.MeshPhysicalMaterial({
@@ -357,16 +362,13 @@ export function KeychronPortfolioExperience() {
       transparent: true,
       opacity: 0.34,
       roughness: 0.12,
-      metalness: 0.05,
-      transmission: 0.25,
     });
     const swTop = new THREE.Mesh(swTopGeo, swTopMat);
 
     swGroup.add(swBase, swPinL, swPinR, swStem, swTop);
-    geometries.push(swBaseGeo, swPinGeo, swStemGeo, swStemCrossHGeo, swStemCrossVGeo, swTopGeo);
+    geometries.push(swBaseGeo, swPinGeo, swStemGeo, swStemHGeo, swStemVGeo, swTopGeo);
     materials.push(swBaseMat, swPinMat, swStemMat, swTopMat);
 
-    // Panel refs
     const panelEls = PANEL_RANGES.map((r) => ({
       ...r,
       el: document.getElementById(r.id),
@@ -388,6 +390,7 @@ export function KeychronPortfolioExperience() {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      kb.scale.setScalar(w < 700 ? 0.64 : 1);
     };
 
     const onVisibility = () => {
@@ -415,7 +418,7 @@ export function KeychronPortfolioExperience() {
       const p = currentScroll;
       const s = sampleStop(p);
 
-      // Assemble scattered keycaps during first 40% of scroll
+      // Assemble scattered keycaps by ~40% scroll
       const ap = clamp(p / 0.4);
       for (const k of keys) {
         const t = outCubic(clamp((ap - k.delay * 0.55) / 0.45));
@@ -431,51 +434,44 @@ export function KeychronPortfolioExperience() {
         );
       }
 
-      // Aluminum case & plate rise beneath keys
       const ct = outCubic(clamp(p / 0.32));
       body.position.y = -10 * (1 - ct);
       plate.position.y = 0.45 - 10 * (1 - ct);
 
-      // Interpolate keyboard pose & camera distance
       kb.rotation.set(s.rx, s.ry, s.rz);
       kb.position.set(s.x, s.y, 0);
       camera.position.z = s.d;
 
-      // Exploded single hot-swappable switch stage (around 0.62 -> 0.84)
-      const swPresence = clamp((p - 0.6) / 0.05) * clamp((0.86 - p) / 0.05);
+      // Exploded single switch during Skills stage (0.55 -> 0.72)
+      const swPresence = clamp((p - 0.53) / 0.04) * clamp((0.74 - p) / 0.04);
       if (swPresence > 0.01) {
         swGroup.visible = true;
-        // Separates cleanly then rejoins across the stage
-        const swSplit = Math.sin(clamp((p - 0.6) / 0.24) * Math.PI);
-        const sScale = 0.85 + swPresence * 0.55;
-        swGroup.scale.setScalar(sScale);
-        swGroup.rotation.set(0.32, p * 4.2, -0.08);
+        const swSplit = Math.sin(clamp((p - 0.53) / 0.21) * Math.PI);
+        swGroup.scale.setScalar(0.85 + swPresence * 0.5);
+        swGroup.rotation.set(0.32, p * 4.5, -0.08);
         swGroup.position.set(
-          isMobile ? 0 : 4.2,
-          isMobile ? 1.8 : 0.4,
+          window.innerWidth < 700 ? 0 : 4.4,
+          window.innerWidth < 700 ? 1.8 : 0.3,
           10.5
         );
-        swTop.position.y = 0.48 + swSplit * 1.45;
-        swStem.position.y = 0.14 + swSplit * 0.58;
-        swBase.position.y = -0.18 - swSplit * 0.55;
-        swPinL.position.y = -0.75 - swSplit * 0.95;
-        swPinR.position.y = -0.75 - swSplit * 0.95;
+        swTop.position.y = 0.48 + swSplit * 1.4;
+        swStem.position.y = 0.14 + swSplit * 0.56;
+        swBase.position.y = -0.18 - swSplit * 0.52;
+        swPinL.position.y = -0.75 - swSplit * 0.9;
+        swPinR.position.y = -0.75 - swSplit * 0.9;
       } else {
         swGroup.visible = false;
       }
 
-      // Reduce exposure slightly in the dark section for realistic highlights
       renderer.toneMappingExposure = 1.05 - s.dark * 0.35;
 
-      // Smooth background grey <-> near-black gradient
       const colA = mixRgb(BG_LIGHT_A, BG_DARK_A, s.dark);
       const colB = mixRgb(BG_LIGHT_B, BG_DARK_B, s.dark);
       bgEl.style.background = `linear-gradient(160deg, rgb(${colA.join(",")}) 0%, rgb(${colB.join(",")}) 100%)`;
 
-      // Panels fade & slide up 18px as they enter/leave
       for (const o of panelEls) {
         if (!o.el) continue;
-        const f = clamp((p - o.a) / 0.04) * clamp((o.b - p) / 0.04);
+        const f = clamp((p - o.a) / 0.028) * clamp((o.b - p) / 0.028);
         o.el.style.opacity = String(f);
         o.el.style.transform = `translateY(${(1 - f) * 18}px)`;
         o.el.style.pointerEvents = f > 0.35 ? "auto" : "none";
@@ -514,11 +510,13 @@ export function KeychronPortfolioExperience() {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback: ignore silently if clipboard blocked
+      // Ignore if clipboard unavailable
     }
   };
+
+  const activeExp = data.experience[expIdx] ?? data.experience[0];
 
   return (
     <div className="relative min-h-screen w-full">
@@ -529,10 +527,10 @@ export function KeychronPortfolioExperience() {
           ready ? "opacity-0" : "opacity-100"
         }`}
       >
-        Loading Studio Scene…
+        Loading Studio…
       </div>
 
-      {/* Dynamic diagonal grey <-> dark gradient background */}
+      {/* Dynamic Background */}
       <div
         ref={bgRef}
         aria-hidden="true"
@@ -540,148 +538,248 @@ export function KeychronPortfolioExperience() {
         style={{ background: "linear-gradient(160deg, #4a4a4c 0%, #a9a9ab 100%)" }}
       />
 
-      {/* Full-viewport fixed 3D WebGL Canvas */}
+      {/* Fixed Full-Viewport 3D Canvas */}
       <canvas
         ref={canvasRef}
-        aria-label="Scroll-animated 3D 75% mechanical keyboard with exploded hot-swappable switch"
+        aria-label="Scroll-assembled 3D 75% mechanical keyboard"
         className="fixed inset-0 z-[1] h-full w-full block"
       />
 
       {webglUnavailable && (
-        <div className="fixed inset-0 z-[1] flex items-center justify-center text-xs tracking-[0.14em] uppercase text-[#f4f4f2]/75">
-          WebGL is unavailable on this device.
+        <div className="fixed inset-0 z-[1] flex items-center justify-center text-xs uppercase tracking-[0.14em] text-[#f4f4f2]/80">
+          WebGL is unavailable on this browser.
         </div>
       )}
 
-      {/* Fixed Minimal Header */}
-      <header className="fixed top-0 left-0 right-0 z-[5] flex items-start justify-between px-[4vw] py-7 text-[12px] tracking-[0.04em]">
+      {/* Fixed Header: logo "RASHIQ / AR" left; nav right */}
+      <header className="fixed top-0 left-0 right-0 z-[5] flex items-start justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em]">
         <button
           type="button"
           onClick={() => jumpTo(0)}
-          className="text-left font-medium text-[16px] leading-[1.15] tracking-[0.02em] text-[#f4f4f2] cursor-pointer"
+          className="text-left font-medium text-[15px] leading-[1.15] tracking-[0.02em] text-[#f4f4f2] cursor-pointer"
         >
           RASHIQ
           <br />
-          / ASHFAQ
+          / AR
         </button>
 
-        <nav aria-label="Primary navigation" className="kc-nav flex items-center gap-[34px]">
-          <button
-            type="button"
-            onClick={() => jumpTo(0)}
-            className="text-[#f4f4f2]/90 hover:text-[#e8553a] transition-colors cursor-pointer"
-          >
-            Home.
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpTo(0.49)}
-            className="text-[#f4f4f2]/90 hover:text-[#e8553a] transition-colors cursor-pointer"
-          >
-            Features.
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpTo(0.92)}
-            className="text-[#f4f4f2]/90 hover:text-[#e8553a] transition-colors cursor-pointer"
-          >
-            Overview.
-          </button>
-        </nav>
+        <div className="flex items-center gap-6">
+          <nav aria-label="Primary navigation" className="kc-nav flex items-center gap-6">
+            <button type="button" onClick={() => jumpTo(0)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              Home.
+            </button>
+            <button type="button" onClick={() => jumpTo(0.18)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              About.
+            </button>
+            <button type="button" onClick={() => jumpTo(0.32)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              Experience.
+            </button>
+            <button type="button" onClick={() => jumpTo(0.47)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              Projects.
+            </button>
+            <button type="button" onClick={() => jumpTo(0.61)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              Skills.
+            </button>
+            <button type="button" onClick={() => jumpTo(0.84)} className="text-[#f4f4f2]/90 hover:text-[#e8553a] cursor-pointer">
+              Contact.
+            </button>
+          </nav>
 
-        <div className="flex items-center gap-5">
-          <Link href="/resume-builder" className="kc-link">
+          <Link
+            href="/resume-builder"
+            className="bg-[#e8553a] px-3.5 py-2 text-[11px] font-medium tracking-[0.06em] text-white hover:opacity-90 transition-opacity"
+          >
             Build Resume
           </Link>
         </div>
       </header>
 
-      {/* Scroll-driven Editorial Panels (alternating left/right) */}
+      {/* 8 Alternating Scroll Stages */}
       <main>
+        {/* 001 Hero */}
         <section className="kc-panel" id="p0" style={{ left: "4vw", top: "34vh" }}>
           <span className="kc-tag">001 / 008</span>
-          <h2>
-            Assembled by
-            <br />
-            your scroll.
-          </h2>
-          <p>
-            Rashiq Ashfaq — Data Scientist &amp; AI/ML Engineer based in{" "}
-            {SITE_CONFIG.location}. Every model, API, and layer falls into place as you scroll.
+          <h2>{data.name}</h2>
+          <p>{data.title}</p>
+          <p className="text-[11px] uppercase tracking-[0.14em] opacity-70">
+            Scroll to assemble
           </p>
         </section>
 
-        <section className="kc-panel" id="p1" style={{ left: "4vw", top: "30vh" }}>
+        {/* 002 About */}
+        <section className="kc-panel" id="p1" style={{ right: "4vw", top: "30vh", maxWidth: "390px" }}>
           <span className="kc-tag">002 / 008</span>
-          <h2>Bringing data &amp; AI engineering together.</h2>
-          <p>
-            AI/ML Intern at AI IOT Geeks (Apr 2026 – Present) and formerly Data Science Intern at Techboxx (Oct 2025 – Apr 2026). B.Tech in Computer Science, University of Kashmir (2021–2026).
-          </p>
+          <h2>About Me.</h2>
+          <p>{data.about}</p>
         </section>
 
-        <section className="kc-panel" id="p2" style={{ right: "4vw", top: "40vh" }}>
+        {/* 003 Experience (4 roles interactive switcher) */}
+        <section className="kc-panel" id="p2" style={{ left: "4vw", top: "24vh", maxWidth: "430px" }}>
           <span className="kc-tag">003 / 008</span>
-          <h2>
-            Built for
-            <br />
-            real impact.
-          </h2>
-          <p>
-            AI-Powered Voice Receptionist (FastAPI, MongoDB), Chart Generation &amp; Description APIs (LLMs, SQL, Apache Druid), Resume Screening NLP, Fake Review Classifier, Web Scraper &amp; Expense Tracker.
-          </p>
+          <h2>Experience.</h2>
+          <div className="mt-3 flex flex-wrap gap-1.5 pointer-events-auto">
+            {data.experience.map((e, idx) => (
+              <button
+                key={`${e.company}-${e.period}`}
+                type="button"
+                onClick={() => setExpIdx(idx)}
+                className={`px-2 py-1 text-[10px] uppercase tracking-[0.08em] border cursor-pointer transition-colors ${
+                  idx === expIdx
+                    ? "border-[#e8553a] bg-[#e8553a] text-white"
+                    : "border-white/30 text-white/80 hover:border-white"
+                }`}
+              >
+                {e.company.split(",")[0]}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 text-[12px] leading-relaxed text-[#f4f4f2]/90">
+            <p className="font-medium text-white !mt-0">
+              {activeExp.role} — {activeExp.company}
+            </p>
+            <span className="block text-[11px] opacity-65 mt-0.5">{activeExp.period}</span>
+            <ul className="mt-2 space-y-1 text-[11.5px] font-light opacity-85 list-disc list-inside max-h-[28vh] overflow-y-auto pr-1 pointer-events-auto">
+              {activeExp.bullets.map((b, bi) => (
+                <li key={bi}>{b}</li>
+              ))}
+            </ul>
+          </div>
         </section>
 
-        <section className="kc-panel" id="p3" style={{ left: "4vw", top: "34vh" }}>
+        {/* 004 Projects (6 cards stacked) */}
+        <section className="kc-panel" id="p3" style={{ right: "4vw", top: "18vh", maxWidth: "440px" }}>
           <span className="kc-tag">004 / 008</span>
-          <h2>Hot-swappable technical stack.</h2>
+          <h2>Projects.</h2>
+          <div className="mt-3 grid grid-cols-1 gap-2 max-h-[46vh] overflow-y-auto pr-1 pointer-events-auto">
+            {data.projects.map((proj) => (
+              <div
+                key={proj.title}
+                className="border border-white/15 bg-black/35 backdrop-blur-sm p-2.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-[11.5px] font-medium text-white leading-snug">
+                    {proj.title}
+                  </h3>
+                </div>
+                <p className="!mt-1 !text-[11px] leading-snug opacity-80">
+                  {proj.description}
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {proj.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[9.5px] uppercase tracking-[0.06em] border border-white/20 px-1.5 py-0.5 text-white/80"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 005 Skills (grouped chips) */}
+        <section className="kc-panel" id="p4" style={{ left: "4vw", top: "22vh", maxWidth: "420px" }}>
+          <span className="kc-tag">005 / 008</span>
+          <h2>Skills.</h2>
+          <div className="mt-3 space-y-2.5 max-h-[44vh] overflow-y-auto pr-1 pointer-events-auto">
+            {data.skills.map((grp) => (
+              <div key={grp.group}>
+                <span className="block text-[10px] uppercase tracking-[0.12em] text-white/65 mb-1">
+                  {grp.group}
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {grp.items.map((item) => (
+                    <span
+                      key={item}
+                      className="text-[10.5px] border border-white/20 bg-black/25 px-2 py-0.5 text-white/90"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 006 Education */}
+        <section className="kc-panel" id="p5" style={{ right: "4vw", top: "36vh", maxWidth: "360px" }}>
+          <span className="kc-tag">006 / 008</span>
+          <h2>Education.</h2>
+          <p className="!text-[15px] !font-medium !opacity-100">
+            {data.education.degree}
+          </p>
           <p>
-            Python, Pandas, NumPy, Scikit-learn, Regression, Classification, Clustering, PCA, FastAPI, Streamlit, SQL, MongoDB, Docker, Power BI, Git &amp; GitHub Actions.
+            {data.education.institution}
+            <br />
+            {data.education.period}
           </p>
         </section>
 
-        <section className="kc-panel" id="p4" style={{ right: "5vw", top: "42vh" }}>
-          <span className="kc-tag">005 / 008</span>
+        {/* 007 Contact */}
+        <section className="kc-panel" id="p6" style={{ left: "4vw", top: "32vh", maxWidth: "380px" }}>
+          <span className="kc-tag">007 / 008</span>
+          <h2>Contact.</h2>
+          <div className="mt-3 flex flex-col gap-2 items-start pointer-events-auto">
+            <a href={`mailto:${data.email}`} className="kc-link">
+              {data.email}
+            </a>
+            <a href={`tel:${data.phone}`} className="kc-link">
+              {data.phone}
+            </a>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <a
+                href={data.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kc-link"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={data.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kc-link"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+          <Link href="/resume-builder" className="kc-cta">
+            Build My Resume
+          </Link>
+        </section>
+
+        {/* 008 Final CTA */}
+        <section className="kc-panel" id="p7" style={{ right: "5vw", top: "38vh", maxWidth: "360px" }}>
+          <span className="kc-tag">008 / 008</span>
           <h2>Let&apos;s build something meaningful.</h2>
           <p>
-            Open to Data Science, AI/ML Engineering, and software development roles.{" "}
-            {SITE_CONFIG.email} · {SITE_CONFIG.phone}
+            Download my resume instantly as a text-selectable PDF, or customize your own with the Resume Builder.
           </p>
-          <a
-            className="kc-cta"
-            href={SITE_CONFIG.resumePath}
-            download="Rashiq_Ashfaq_Resume.pdf"
-          >
-            Download Resume
-          </a>
-          <div className="mt-4 flex flex-wrap gap-4">
-            <a
-              href={SITE_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kc-link"
+          <div className="flex flex-wrap gap-3 items-center pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => exportResumeToPdf(data, { template: "classic" })}
+              className="kc-cta cursor-pointer border-0"
             >
-              LinkedIn
-            </a>
-            <a
-              href={SITE_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kc-link"
-            >
-              GitHub
-            </a>
-            <a href={`mailto:${SITE_CONFIG.email}`} className="kc-link">
-              Email
-            </a>
-            <Link href="/admin/resumes" className="kc-link">
+              Download Resume
+            </button>
+            <Link href="/resume-builder" className="kc-link mt-5">
+              Build Resume
+            </Link>
+            <Link href="/admin/resumes" className="kc-link mt-5 opacity-60">
               Admin
             </Link>
           </div>
         </section>
       </main>
 
-      {/* Fixed Minimal Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-7 text-[12px] tracking-[0.04em]">
+      {/* Fixed Footer */}
+      <footer className="fixed bottom-0 left-0 right-0 z-[5] flex items-end justify-between px-[4vw] py-6 text-[12px] tracking-[0.04em]">
         <button
           type="button"
           onClick={handleShare}

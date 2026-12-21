@@ -1,36 +1,45 @@
-# Rashiq Ashfaq — Personal Portfolio
+# Rashiq Ashfaq — 3D Mechanical Keyboard Portfolio & Resume Builder
 
-A modern, dark-themed, responsive personal portfolio website for **Rashiq Ashfaq** (Data Scientist | AI/ML Engineer), built with **Next.js**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, and **Recharts**.
+A single-page **Keychron K4-inspired** personal portfolio built with **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Three.js**, **jsPDF**, and **docx**.
 
 ## Features
 
-- **Hero Section** with animated neural network canvas visualization, floating technology badges, and direct links to LinkedIn, email, and downloadable resume.
-- **About Section** highlighting core expertise areas and verified resume snapshot statistics.
-- **Interactive Experience Timeline** with expandable cards covering AI IOT Geeks, Techboxx, and Cetpa Infotech internships.
-- **Featured Projects** with category filtering, expandable architecture details, and interactive previews (clearly labeled as illustrative demo data where applicable).
-- **Technical Skills** organized into filterable categories (Programming & Data, Machine Learning, Development & Engineering, and Soft Skills).
-- **Education Section** featuring B.Tech in Computer Science at University of Kashmir (2021–2026).
-- **Contact Form** backed by `/api/contact` with server-side validation, honeypot spam protection, and optional Resend integration (`RESEND_API_KEY`).
-- **SEO & Public Sharing** with metadata, dynamic Open Graph image (`opengraph-image.tsx`), `sitemap.xml`, and `robots.txt`.
+- **700vh Scroll-Driven 3D Experience:** Full 75% mechanical keyboard (6 rows, 16u wide, bevelled rounded keycaps, metallic aluminum case, black plate) assembled on scroll from scattered air into exact slots with staggered delays and `outCubic` easing.
+- **8 Smoothstepped Camera Stops:** Interpolates between hero 3/4 view, close top-down, dark low-angle side view (`#080809 → #161618`), hot-swappable exploded single switch stage, and upright final CTA pose (`0.075` lerp damping).
+- **HD Studio Lighting:** `PMREMGenerator` softbox environment map, `ACESFilmic` tone mapping, `MeshPhysicalMaterial` clearcoat keycaps, metallic case, and `PCFSoft` shadow map with contact shadow plane.
+- **Single-Source Content (`src/data/resume.json`):** Both the 3D portfolio and the `/resume-builder` read from this single file.
+- **Full End-to-End `/resume-builder`:**
+  - Pre-filled from `src/data/resume.json`
+  - Add, remove, and reorder Experience & Projects (with bullet editing)
+  - Live white-paper A4 ATS-friendly preview
+  - 3 templates (`Classic`, `Modern` with `#e8553a`, `Compact`) + font-size slider
+  - Real text-selectable, multi-page safe **PDF** download (`Rashiq_Ashfaq_Resume.pdf`)
+  - Real **DOCX** export (`docx` library)
+  - **JSON** export & import
+  - `localStorage` autosave + **Reset to default**
+  - Email & phone validation
+- **Owner Admin Dashboard (`/admin/resumes`):** Protected by `RESUME_ADMIN_PASSWORD`, backed by Upstash Redis (`KV_REST_API_URL` / `KV_REST_API_TOKEN` or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
 
-## Local Development
+## Setup & Build
 
 ```bash
 npm install
-npm run dev
+npm run dev      # local development at http://localhost:3000
+npm run build    # production build
+npm start        # run production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## How to Edit Your Resume Data
 
-## Configuration
+Edit **`src/data/resume.json`** — changes automatically update:
+- Every section of the single-page portfolio (`001`–`008`)
+- The JSON-LD `Person` SEO schema in `src/app/layout.tsx`
+- The instant **Download Resume** PDF button on stage `008`
+- The default pre-filled data inside `/resume-builder`
 
-1. **Replace Resume PDF (Optional):** Replace `public/Rashiq_Ashfaq_Resume.pdf` with your exact original styled PDF if desired.
-2. **Add GitHub Profile / Repo Links (Optional):** Update `SITE_CONFIG.githubUrl` and project `githubUrl` / `liveUrl` fields in `src/lib/data.ts`.
-3. **Enable Contact Form Email Delivery:** Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`). Without `RESEND_API_KEY`, the API honestly returns HTTP `503` and provides a direct `mailto:` fallback.
+## Environment Variables (Vercel)
 
-## Deployment (Vercel)
-
-1. Push this repository to GitHub (`portfolio`).
-2. Import the repository into [Vercel](https://vercel.com/new).
-3. Add optional environment variables (`RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
-4. Deploy — Vercel builds and hosts the public URL automatically with no login required for visitors.
+- `RESUME_ADMIN_PASSWORD` — Passcode to unlock `/admin/resumes`
+- `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) — Persistent resume builder submission storage
+- `RESEND_API_KEY` *(optional)* — Instant email alerts & contact form delivery
+- `NEXT_PUBLIC_SITE_URL` — Canonical URL for SEO sitemap & Open Graph metadata

@@ -1,0 +1,158 @@
+{
+  "name": "Rashiq Ashfaq",
+  "title": "Data Scientist | AI ML Engineer",
+  "phone": "+918491830975",
+  "email": "aakhoonrashiq@gmail.com",
+  "location": "Kashmir, India",
+  "linkedin": "https://www.linkedin.com/in/rashiq-ashfaq-3b76b1253/",
+  "github": "https://github.com/aakhoonrashiq",
+  "about": "Data Scientist and Machine Learning Engineer with a strong foundation in predictive modeling, data processing, and scalable data analytics. Skilled in Python-based machine learning pipelines, data cleaning, feature engineering, and model evaluation to turn complex datasets into actionable business insights. Passionate about building practical, high-impact solutions for engineering and industrial challenges.",
+  "experience": [
+    {
+      "role": "AI/ML Intern",
+      "company": "AI IOT Geeks",
+      "period": "Apr 2026 - Present",
+      "bullets": [
+        "Developed machine learning models using Python, Pandas, NumPy, and Scikit-learn.",
+        "Performed data preprocessing, exploratory data analysis, feature engineering, and model optimization.",
+        "Built and optimized predictive models to improve performance and accuracy.",
+        "Developed REST APIs using FastAPI and integrated SQL and MongoDB databases.",
+        "Developed FastAPI-based AI APIs for chart generation and description using LLMs, SQL, and Apache Druid.",
+        "Collaborated with cross-functional teams to deliver scalable AI and data-driven solutions.",
+        "Managed code and version control using Git and GitHub."
+      ]
+    },
+    {
+      "role": "Data Science Intern",
+      "company": "Techboxx",
+      "period": "Oct 2025 - Apr 2026",
+      "bullets": [
+        "Trained in Python, SQL, Machine Learning, Power BI, Excel, and Docker.",
+        "Developed a car price prediction model using regression techniques.",
+        "Built an email spam detection model using classification algorithms.",
+        "Analyzed Kaggle datasets to solve real-world data science problems.",
+        "Performed end-to-end data preprocessing, model training, and evaluation."
+      ]
+    },
+    {
+      "role": "Web Development Intern",
+      "company": "Cetpa Infotech Pvt Ltd, Noida",
+      "period": "Jan 2025",
+      "bullets": [
+        "Strengthened web development skills using HTML, CSS, and JavaScript.",
+        "Developed user-friendly interfaces with clean and reusable code.",
+        "Worked on real-world web development projects to enhance practical experience."
+      ]
+    },
+    {
+      "role": "Python Intern",
+      "company": "Cetpa Infotech Pvt Ltd, Noida",
+      "period": "Jan 2024",
+      "bullets": [
+        "Learned Python fundamentals and core programming concepts.",
+        "Worked with data structures, OOP, and file handling.",
+        "Built Python mini projects to enhance programming skills."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "AI-Powered Chart Generation and Description APIs",
+      "description": "Generates dynamic charts from natural-language queries using LLMs and SQL; automated data retrieval, chart configuration generation, and AI-based descriptions of the visualizations.",
+      "tags": ["FastAPI", "LLM", "SQL", "Apache Druid"]
+    },
+    {
+      "title": "AI-Powered Voice Receptionist",
+      "description": "Multi-domain AI receptionist using FastAPI and MongoDB for healthcare, education, and wholesale; appointment booking, rescheduling, cancellations, order management, conversation memory, and voice-based support.",
+      "tags": ["FastAPI", "MongoDB", "Voice AI"]
+    },
+    {
+      "title": "AI-Based Resume Screening System",
+      "description": "NLP pipeline that analyses and ranks resumes against job descriptions with Python ML logic.",
+      "tags": ["Python", "NLP", "ML"]
+    },
+    {
+      "title": "Fake Review Detection Model",
+      "description": "TF-IDF + Logistic Regression classifier with rigorous evaluation.",
+      "tags": ["Scikit-learn", "NLP"]
+    },
+    {
+      "title": "Web Scraping Project",
+      "description": "Requests/BeautifulSoup scraper that cleans structured datasets.",
+      "tags": ["Python", "BeautifulSoup"]
+    },
+    {
+      "title": "Expense Tracker",
+      "description": "Budgeting application with categorisation and reporting.",
+      "tags": ["Python"]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Programming & Data",
+      "items": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Data Cleaning",
+        "Feature Engineering",
+        "EDA",
+        "Data Visualization",
+        "Matplotlib",
+        "Power BI",
+        "Excel (Advanced)",
+        "MySQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "group": "Machine Learning",
+      "items": [
+        "Machine Learning",
+        "Scikit-learn",
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Regression",
+        "Classification",
+        "Clustering",
+        "PCA",
+        "Feature Selection",
+        "Model Evaluation",
+        "Cross Validation"
+      ]
+    },
+    {
+      "group": "Development & Engineering",
+      "items": [
+        "FastAPI",
+        "Streamlit",
+        "Docker",
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "Jupyter Notebook",
+        "Google Colab",
+        "VS Code",
+        "Anaconda",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "Soft Skills",
+      "items": [
+        "Problem Solving",
+        "Critical & Analytical Thinking",
+        "Communication",
+        "Team Collaboration",
+        "Business Understanding",
+        "Presentation Skills"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "B-Tech in Computer Science",
+    "institution": "University of Kashmir",
+    "period": "2021-2026"
+  }
+}
