@@ -8,7 +8,7 @@ import { DEFAULT_RESUME, exportResumeToPdf } from "@/lib/resume-export";
 // === KEYCAP LEGENDS (added) ===
 const ENABLE_LEGENDS = true;
 const LEGEND_LINE_1 = "RASHIQ ASHFAQ";
-const LEGEND_LINE_2 = "DATA SCIENTIST | AI ML ENGINEER";
+const LEGEND_LINE_2 = "DATA SCIENTIST AIML ENGINEER";
 // === END KEYCAP LEGENDS ===
 
 interface CameraStop {
@@ -349,9 +349,10 @@ export function KeychronPortfolioExperience() {
       }
 
       // Line 2 wrapped cleanly across rows 2, 3, (and 4 if needed)
+      // Reserve the last 2 keys of row 3 (accent Enter-area key) so letters never collide
       const wrapped = wrapIntoRows(LEGEND_LINE_2, [
         rows[2].length,
-        rows[3].length,
+        rows[3].length - 2,
         rows[4].length,
       ]);
       wrapped.forEach((lineStr, offset) => {
