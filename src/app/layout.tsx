@@ -1,30 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/data";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#252525",
+  themeColor: "#4a4a4c",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -79,11 +69,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-[family-name:var(--font-inter)] bg-[#252525] text-[#F2F0EC] antialiased">
+    <html lang="en" className={manrope.variable}>
+      <body className="font-[family-name:var(--font-manrope)] bg-[#555555] text-[#f4f4f2] antialiased">
         {children}
       </body>
     </html>
