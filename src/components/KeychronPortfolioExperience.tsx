@@ -558,11 +558,14 @@ export function KeychronPortfolioExperience() {
         <button
           type="button"
           onClick={() => jumpTo(0)}
-          className="text-left font-medium text-[15px] leading-[1.15] tracking-[0.02em] text-[#f4f4f2] cursor-pointer"
+          className="text-left leading-[1.2] text-[#f4f4f2] cursor-pointer"
         >
-          RASHIQ
-          <br />
-          / AR
+          <span className="block font-medium text-[15px] tracking-[0.02em]">
+            Rashiq Ashfaq
+          </span>
+          <span className="block text-[10px] font-light tracking-[0.08em] text-[#f4f4f2]/75">
+            Data Scientist | AI ML Engineer
+          </span>
         </button>
 
         <div className="flex items-center gap-6">
