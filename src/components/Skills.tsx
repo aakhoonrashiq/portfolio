@@ -1,130 +1,72 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Database,
-  Brain,
-  Terminal,
-  Users,
-  Sparkles,
-} from "lucide-react";
-import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/data";
-import { SectionHeading } from "./SectionHeading";
-
-const CATEGORY_ICONS: Record<SkillCategory["id"], typeof Database> = {
-  programming: Database,
-  ml: Brain,
-  engineering: Terminal,
-  soft: Users,
-};
+import { motion } from "framer-motion";
+import { SKILL_CATEGORIES } from "@/lib/data";
 
 export function Skills() {
-  const [selectedId, setSelectedId] = useState<"all" | SkillCategory["id"]>("all");
-
-  const visibleCategories =
-    selectedId === "all"
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((c) => c.id === selectedId);
-
   return (
-    <section id="skills" className="relative py-20 md:py-28 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Technical Skills"
-          title="Tools, Frameworks &"
-          highlight="Core Capabilities"
-          description="Grouped by domain across programming & data analytics, machine learning, development & engineering, and collaboration."
-        />
+    <section
+      id="expertise"
+      className="px-5 sm:px-8 lg:px-12 py-20 md:py-28 border-b border-[#F2F0EC]/10 scroll-mt-16"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.24em] text-[#777777] mb-4 flex items-center gap-2.5">
+            <span className="h-px w-6 bg-[#C83E37]" />
+            02 — Expertise
+          </p>
+          <h2 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-semibold uppercase tracking-[-0.03em] leading-[0.98] text-[#F2F0EC]">
+            Tools Of The
+            <br />
+            Trade<span className="text-[#C83E37]">.</span>
+          </h2>
+        </div>
+        <p className="max-w-sm text-sm leading-relaxed text-[#A5A5A5]">
+          Technical specification across data science, machine learning, backend engineering, and collaborative problem solving.
+        </p>
+      </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          <button
-            type="button"
-            onClick={() => setSelectedId("all")}
-            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-              selectedId === "all"
-                ? "bg-gradient-to-r from-[#235347]/80 via-[#163832]/85 to-[#235347]/80 border border-[#8EB69B]/55 text-white"
-                : "border border-[#235347]/90 bg-[#0B2B26]/60 text-[#8EB69B] hover:text-[#DAF1DE] hover:border-[#8EB69B]/35"
-            }`}
+      {/* Specification rows */}
+      <div className="border-t border-[#F2F0EC]/14">
+        {SKILL_CATEGORIES.map((cat, idx) => (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: idx * 0.05 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 md:py-10 border-b border-[#F2F0EC]/10"
           >
-            All Skills
-          </button>
-          {SKILL_CATEGORIES.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat.id];
-            const isActive = selectedId === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedId(cat.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-gradient-to-r from-[#235347]/80 via-[#163832]/85 to-[#235347]/80 border border-[#8EB69B]/55 text-white"
-                    : "border border-[#235347]/90 bg-[#0B2B26]/60 text-[#8EB69B] hover:text-[#DAF1DE] hover:border-[#8EB69B]/35"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#C83E37] tracking-[0.18em]">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold uppercase tracking-wide text-[#F2F0EC]">
+                  {cat.label}
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[#777777] max-w-xs pl-7">
+                {cat.description}
+              </p>
+            </div>
 
-        {/* Categories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <AnimatePresence mode="popLayout">
-            {visibleCategories.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat.id];
-              return (
-                <motion.div
-                  key={cat.id}
-                  layout
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
-                  className={`glass-card rounded-3xl p-6 sm:p-7 ${
-                    selectedId !== "all" ? "md:col-span-2" : ""
-                  }`}
+            <div className="lg:col-span-8 flex flex-wrap items-start gap-x-5 gap-y-3">
+              {cat.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="group inline-flex items-center gap-2 py-1 text-sm text-[#A5A5A5] transition-colors hover:text-[#F2F0EC]"
                 >
-                  <div className="flex items-start gap-3.5 mb-5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#235347]/65 via-[#163832]/75 to-[#8EB69B]/20 border border-[#8EB69B]/35 text-[#8EB69B]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-white">
-                        {cat.label}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#8EB69B] mt-0.5">
-                        {cat.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {cat.skills.map((skill) => (
-                      <div
-                        key={skill.name}
-                        className="group rounded-xl border border-[#235347]/85 bg-[#0B2B26]/70 px-3 py-2.5 transition-all hover:border-[#8EB69B]/55 hover:bg-[#163832]/90"
-                      >
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-[#DAF1DE] transition-colors">
-                            {skill.name}
-                          </span>
-                          <Sparkles className="h-3 w-3 text-[#8EB69B]/50 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                        </div>
-                        <p className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]/70 mt-0.5">
-                          {skill.note}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
+                  <span className="h-1 w-1 rounded-full bg-[#F2F0EC]/25 transition-colors group-hover:bg-[#C83E37]" />
+                  <span className="font-medium tracking-tight">{skill.name}</span>
+                  <span className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-[#5A5A5A] group-hover:text-[#A5A5A5] transition-colors">
+                    {skill.note}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

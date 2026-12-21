@@ -22,9 +22,9 @@ import {
 import { downloadResumePdf } from "@/lib/resume-pdf";
 
 const inputClass =
-  "w-full rounded-xl border border-[#235347]/90 bg-[#0B2B26]/80 px-3.5 py-2.5 text-sm text-white placeholder-[#8EB69B]/55 focus:border-[#DAF1DE]/60 focus:outline-none focus:ring-1 focus:ring-[#8EB69B]/35 transition-colors";
+  "w-full rounded-xl border border-[#F2F0EC]/12 bg-[#0B0B0B] px-3.5 py-2.5 text-sm text-white placeholder-[#555555] focus:border-[#DAF1DE]/60 focus:outline-none focus:ring-1 focus:ring-[#C83E37]/30 transition-colors";
 
-const labelClass = "block text-xs font-medium text-slate-300 mb-1.5";
+const labelClass = "block text-xs font-medium text-[#A5A5A5] mb-1.5";
 
 export default function ResumeBuilderPage() {
   const [form, setForm] = useState<ResumeData>(EMPTY_RESUME_DATA);
@@ -151,15 +151,15 @@ export default function ResumeBuilderPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#051F20] text-slate-100">
+    <div className="relative min-h-screen bg-[#171717] text-[#F2F0EC]">
       <BackgroundEffects />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#235347]/85 bg-[#051F20]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#F2F0EC]/10 bg-[#0B0B0B]/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-[#8EB69B] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#A5A5A5] hover:text-[#A5A5A5] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
@@ -168,9 +168,9 @@ export default function ResumeBuilderPage() {
             <button
               type="button"
               onClick={fillSample}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#8EB69B]/35 bg-[#163832]/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-[#8EB69B]/65 hover:text-[#DAF1DE] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F2F0EC]/15 bg-[#141414] px-3.5 py-1.5 text-xs font-medium text-[#F2F0EC] hover:border-[#8EB69B]/65 hover:text-[#F2F0EC] transition-colors cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#8EB69B]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#A5A5A5]" />
               Fill Sample
             </button>
           </div>
@@ -179,14 +179,14 @@ export default function ResumeBuilderPage() {
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/35 bg-[#163832]/75 px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#8EB69B] mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F2F0EC]/15 bg-[#141414] px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#A5A5A5] mb-4">
             <FileText className="h-3.5 w-3.5" />
             For Every Field &amp; Profession
           </div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Build Your <span className="text-gradient-animated">Resume</span>
+            Build Your <span className="text-[#C83E37]">Resume</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#8EB69B] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#A5A5A5] leading-relaxed">
             Anyone from any field — engineering, healthcare, business, finance, marketing, design, education, or students — can create and download a clean, ATS-friendly PDF resume in minutes.
           </p>
         </div>
@@ -211,7 +211,7 @@ export default function ResumeBuilderPage() {
             </div>
 
             {/* Personal Details */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                 1. Personal Details
               </h2>
@@ -309,7 +309,7 @@ export default function ResumeBuilderPage() {
             </section>
 
             {/* Work Experience */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                   2. Work Experience
@@ -317,7 +317,7 @@ export default function ResumeBuilderPage() {
                 <button
                   type="button"
                   onClick={addExperience}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#8EB69B]/40 bg-[#163832]/75 px-2.5 py-1 text-xs font-medium text-[#DAF1DE] hover:bg-[#235347] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#F2F0EC]/18 bg-[#141414] px-2.5 py-1 text-xs font-medium text-[#F2F0EC] hover:bg-[#C83E37] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Role
                 </button>
@@ -326,10 +326,10 @@ export default function ResumeBuilderPage() {
                 {form.experiences.map((exp, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-[#235347]/90 bg-[#0B2B26]/60 p-4 space-y-3"
+                    className="rounded-xl border border-[#F2F0EC]/12 bg-[#0E0E0E] p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
+                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#A5A5A5]">
                         Role #{idx + 1}
                       </span>
                       {form.experiences.length > 1 && (
@@ -391,7 +391,7 @@ export default function ResumeBuilderPage() {
             </section>
 
             {/* Skills */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                 3. Skills
               </h2>
@@ -436,7 +436,7 @@ export default function ResumeBuilderPage() {
             </section>
 
             {/* Projects & Achievements */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                   4. Projects &amp; Achievements
@@ -444,7 +444,7 @@ export default function ResumeBuilderPage() {
                 <button
                   type="button"
                   onClick={addProject}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#8EB69B]/40 bg-[#163832]/75 px-2.5 py-1 text-xs font-medium text-[#DAF1DE] hover:bg-[#235347] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#F2F0EC]/18 bg-[#141414] px-2.5 py-1 text-xs font-medium text-[#F2F0EC] hover:bg-[#C83E37] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Item
                 </button>
@@ -453,10 +453,10 @@ export default function ResumeBuilderPage() {
                 {form.projects.map((proj, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-[#235347]/90 bg-[#0B2B26]/60 p-4 space-y-3"
+                    className="rounded-xl border border-[#F2F0EC]/12 bg-[#0E0E0E] p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
+                      <span className="text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#A5A5A5]">
                         Item #{idx + 1}
                       </span>
                       {form.projects.length > 1 && (
@@ -496,7 +496,7 @@ export default function ResumeBuilderPage() {
             </section>
 
             {/* Education */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
                 5. Education
               </h2>
@@ -538,7 +538,7 @@ export default function ResumeBuilderPage() {
             </section>
 
             {/* Submit */}
-            <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <section className="surface-panel rounded-2xl p-5 sm:p-6 space-y-4">
               {status.type === "success" && (
                 <div className="flex items-start gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-200">
                   <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-400" />
@@ -556,7 +556,7 @@ export default function ResumeBuilderPage() {
               <button
                 type="submit"
                 disabled={status.type === "submitting"}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#235347] via-[#4E8A74] to-[#8EB69B] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#051F20]/70 transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F2F0EC] via-[#F2F0EC] to-[#F2F0EC] px-6 py-3.5 text-sm font-semibold text-[#0B0B0B] hover:bg-[#C83E37] hover:text-[#F2F0EC] transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
               >
                 {status.type === "submitting" ? (
                   <>
@@ -575,7 +575,7 @@ export default function ResumeBuilderPage() {
 
           {/* Live Preview Column */}
           <div className="xl:col-span-6 xl:sticky xl:top-24">
-            <div className="mb-3 flex items-center justify-between text-xs text-[#8EB69B]">
+            <div className="mb-3 flex items-center justify-between text-xs text-[#A5A5A5]">
               <span className="font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider">
                 Live Template Preview
               </span>

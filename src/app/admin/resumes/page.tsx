@@ -118,20 +118,20 @@ export default function AdminResumesPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#051F20] text-slate-100">
+    <div className="relative min-h-screen bg-[#171717] text-[#F2F0EC]">
       <BackgroundEffects />
 
-      <header className="sticky top-0 z-40 border-b border-[#235347]/85 bg-[#051F20]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#F2F0EC]/10 bg-[#0B0B0B]/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-[#8EB69B] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#A5A5A5] hover:text-[#A5A5A5] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
           </Link>
-          <span className="inline-flex items-center gap-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
-            <Lock className="h-3.5 w-3.5 text-[#8EB69B]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#A5A5A5]">
+            <Lock className="h-3.5 w-3.5 text-[#A5A5A5]" />
             Owner Dashboard
           </span>
         </div>
@@ -139,16 +139,16 @@ export default function AdminResumesPage() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         {!unlocked ? (
-          <div className="mx-auto max-w-md glass-card rounded-3xl p-7 sm:p-8 space-y-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#235347]/65 border border-[#8EB69B]/40 text-[#8EB69B]">
+          <div className="mx-auto max-w-md surface-panel rounded-3xl p-7 sm:p-8 space-y-5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C83E37]/15 border border-[#F2F0EC]/18 text-[#A5A5A5]">
               <Lock className="h-6 w-6" />
             </div>
             <div>
               <h1 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
                 Resume Submissions
               </h1>
-              <p className="mt-1.5 text-sm text-[#8EB69B]">
-                Enter your <code className="text-[#8EB69B]">RESUME_ADMIN_PASSWORD</code> to view everyone who built a resume using your portfolio.
+              <p className="mt-1.5 text-sm text-[#A5A5A5]">
+                Enter your <code className="text-[#A5A5A5]">RESUME_ADMIN_PASSWORD</code> to view everyone who built a resume using your portfolio.
               </p>
             </div>
 
@@ -159,7 +159,7 @@ export default function AdminResumesPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Admin passcode"
-                className="w-full rounded-xl border border-[#235347]/90 bg-[#0B2B26]/80 px-4 py-2.5 text-sm text-white placeholder-[#8EB69B]/55 focus:border-[#DAF1DE]/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#F2F0EC]/12 bg-[#0B0B0B] px-4 py-2.5 text-sm text-white placeholder-[#555555] focus:border-[#DAF1DE]/60 focus:outline-none"
               />
               {error && (
                 <div className="flex items-start gap-2 rounded-xl border border-rose-400/35 bg-rose-500/10 p-3 text-xs text-rose-200">
@@ -170,7 +170,7 @@ export default function AdminResumesPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#235347] to-[#8EB69B] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F2F0EC] px-5 py-2.5 text-sm font-semibold text-[#0B0B0B] hover:bg-[#C83E37] hover:text-[#F2F0EC] cursor-pointer disabled:opacity-60"
               >
                 {loading ? (
                   <>
@@ -189,7 +189,7 @@ export default function AdminResumesPage() {
                 <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold text-white">
                   Resume Builder Submissions ({submissions.length})
                 </h1>
-                <div className="mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-[family-name:var(--font-jetbrains-mono)] border-[#8EB69B]/35 bg-[#163832]/80 text-slate-300">
+                <div className="mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-[family-name:var(--font-jetbrains-mono)] border-[#F2F0EC]/15 bg-[#141414] text-[#A5A5A5]">
                   {storageMode === "redis" ? (
                     <>
                       <Database className="h-3.5 w-3.5 text-emerald-400" />
@@ -213,7 +213,7 @@ export default function AdminResumesPage() {
                 <button
                   type="button"
                   onClick={() => loadData()}
-                  className="rounded-xl border border-[#8EB69B]/35 bg-[#163832]/80 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-[#8EB69B]/65 cursor-pointer"
+                  className="rounded-xl border border-[#F2F0EC]/15 bg-[#141414] px-3.5 py-2 text-xs font-medium text-[#F2F0EC] hover:border-[#8EB69B]/65 cursor-pointer"
                 >
                   Refresh
                 </button>
@@ -221,7 +221,7 @@ export default function AdminResumesPage() {
                   type="button"
                   disabled={submissions.length === 0}
                   onClick={exportCsv}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#235347]/65 border border-[#8EB69B]/45 px-3.5 py-2 text-xs font-semibold text-[#DAF1DE] hover:bg-[#235347] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#C83E37]/15 border border-[#C83E37]/50 px-3.5 py-2 text-xs font-semibold text-[#F2F0EC] hover:bg-[#C83E37] disabled:opacity-50 cursor-pointer"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   Export CSV
@@ -230,18 +230,18 @@ export default function AdminResumesPage() {
             </div>
 
             <div className="relative max-w-md">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8EB69B]/70" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777777]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name, email, title, or location..."
-                className="w-full rounded-xl border border-[#235347]/90 bg-[#0B2B26]/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#8EB69B]/55 focus:border-[#DAF1DE]/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#F2F0EC]/12 bg-[#0B0B0B] pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#555555] focus:border-[#DAF1DE]/60 focus:outline-none"
               />
             </div>
 
             {filtered.length === 0 ? (
-              <div className="glass-card rounded-2xl p-10 text-center text-sm text-[#8EB69B]">
+              <div className="surface-panel rounded-2xl p-10 text-center text-sm text-[#A5A5A5]">
                 No resume submissions found yet.
               </div>
             ) : (
@@ -249,7 +249,7 @@ export default function AdminResumesPage() {
                 {filtered.map((s) => {
                   const isOpen = expandedId === s.id;
                   return (
-                    <div key={s.id} className="glass-card rounded-2xl overflow-hidden">
+                    <div key={s.id} className="surface-panel rounded-2xl overflow-hidden">
                       <div className="p-5 flex flex-wrap items-center justify-between gap-4">
                         <button
                           type="button"
@@ -260,16 +260,16 @@ export default function AdminResumesPage() {
                             <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">
                               {s.data.fullName}
                             </h2>
-                            <span className="text-xs text-[#8EB69B] bg-[#163832]/75 border border-[#8EB69B]/35 px-2 py-0.5 rounded-full">
+                            <span className="text-xs text-[#A5A5A5] bg-[#141414] border border-[#F2F0EC]/15 px-2 py-0.5 rounded-full">
                               {s.data.title}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#8EB69B]">
+                          <p className="mt-1 text-xs text-[#A5A5A5]">
                             {s.data.email}
                             {s.data.phone ? ` • ${s.data.phone}` : ""}
                             {s.data.location ? ` • ${s.data.location}` : ""}
                           </p>
-                          <p className="mt-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]/70">
+                          <p className="mt-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] text-[#777777]">
                             {new Date(s.createdAt).toLocaleString()}
                           </p>
                         </button>
@@ -278,7 +278,7 @@ export default function AdminResumesPage() {
                           <button
                             type="button"
                             onClick={() => downloadResumePdf(s.data)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#8EB69B]/40 bg-[#163832]/75 px-3 py-1.5 text-xs font-medium text-[#DAF1DE] hover:bg-[#235347] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#F2F0EC]/18 bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F2F0EC] hover:bg-[#C83E37] cursor-pointer"
                           >
                             <Download className="h-3.5 w-3.5" />
                             PDF
@@ -287,7 +287,7 @@ export default function AdminResumesPage() {
                             type="button"
                             onClick={() => setExpandedId(isOpen ? "" : s.id)}
                             aria-label="Toggle details"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#8EB69B]/35 text-slate-300 cursor-pointer"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F2F0EC]/15 text-[#A5A5A5] cursor-pointer"
                           >
                             <ChevronDown
                               className={`h-4 w-4 transition-transform ${
@@ -299,15 +299,15 @@ export default function AdminResumesPage() {
                       </div>
 
                       {isOpen && (
-                        <div className="border-t border-[#235347]/85 bg-[#0B2B26]/50 p-5 text-xs sm:text-sm space-y-3 text-slate-300">
+                        <div className="border-t border-[#F2F0EC]/10 bg-[#0E0E0E] p-5 text-xs sm:text-sm space-y-3 text-[#A5A5A5]">
                           {s.data.linkedin && (
                             <p>
-                              <strong className="text-slate-100">LinkedIn:</strong>{" "}
+                              <strong className="text-[#F2F0EC]">LinkedIn:</strong>{" "}
                               <a
                                 href={s.data.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#8EB69B] hover:underline"
+                                className="text-[#A5A5A5] hover:underline"
                               >
                                 {s.data.linkedin}
                               </a>
@@ -315,13 +315,13 @@ export default function AdminResumesPage() {
                           )}
                           {s.data.summary && (
                             <p>
-                              <strong className="text-slate-100">Summary:</strong>{" "}
+                              <strong className="text-[#F2F0EC]">Summary:</strong>{" "}
                               {s.data.summary}
                             </p>
                           )}
                           {s.data.education.degree && (
                             <p>
-                              <strong className="text-slate-100">Education:</strong>{" "}
+                              <strong className="text-[#F2F0EC]">Education:</strong>{" "}
                               {[
                                 s.data.education.degree,
                                 s.data.education.institution,
@@ -332,7 +332,7 @@ export default function AdminResumesPage() {
                             </p>
                           )}
                           <p>
-                            <strong className="text-slate-100">Skills:</strong>{" "}
+                            <strong className="text-[#F2F0EC]">Skills:</strong>{" "}
                             {[
                               s.data.skillsProgramming,
                               s.data.skillsMl,
@@ -344,11 +344,11 @@ export default function AdminResumesPage() {
                           </p>
                           {s.data.experiences.length > 0 && (
                             <div>
-                              <strong className="text-slate-100">Experience:</strong>
-                              <ul className="mt-1 list-disc list-inside space-y-1 text-[#8EB69B]">
+                              <strong className="text-[#F2F0EC]">Experience:</strong>
+                              <ul className="mt-1 list-disc list-inside space-y-1 text-[#A5A5A5]">
                                 {s.data.experiences.map((e, i) => (
                                   <li key={i}>
-                                    <span className="text-slate-200">{e.role}</span> at {e.company} ({e.period})
+                                    <span className="text-[#F2F0EC]">{e.role}</span> at {e.company} ({e.period})
                                   </li>
                                 ))}
                               </ul>
@@ -356,11 +356,11 @@ export default function AdminResumesPage() {
                           )}
                           {s.data.projects.length > 0 && (
                             <div>
-                              <strong className="text-slate-100">Projects:</strong>
-                              <ul className="mt-1 list-disc list-inside space-y-1 text-[#8EB69B]">
+                              <strong className="text-[#F2F0EC]">Projects:</strong>
+                              <ul className="mt-1 list-disc list-inside space-y-1 text-[#A5A5A5]">
                                 {s.data.projects.map((p, i) => (
                                   <li key={i}>
-                                    <span className="text-slate-200">{p.title}</span> — {p.description}
+                                    <span className="text-[#F2F0EC]">{p.title}</span> — {p.description}
                                   </li>
                                 ))}
                               </ul>

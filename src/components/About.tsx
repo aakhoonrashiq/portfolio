@@ -1,123 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Brain,
-  Sparkles,
-  BarChart3,
-  Server,
-  Workflow,
-  Target,
-} from "lucide-react";
-import { ABOUT_HIGHLIGHTS, VERIFIED_STATS } from "@/lib/data";
-import { SectionHeading } from "./SectionHeading";
-
-const ICON_MAP = {
-  brain: Brain,
-  sparkles: Sparkles,
-  chart: BarChart3,
-  server: Server,
-  workflow: Workflow,
-};
+import { SITE_CONFIG, VERIFIED_STATS } from "@/lib/data";
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 md:py-28 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="About Me"
-          title="Turning Data Into"
-          highlight="Actionable Intelligence"
-          description="Focused on building practical, end-to-end AI and machine learning systems that solve meaningful engineering and business problems."
-        />
+    <section
+      id="about"
+      className="px-5 sm:px-8 lg:px-12 py-20 md:py-28 border-b border-[#F2F0EC]/10 scroll-mt-16"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        {/* Left Label & Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-5"
+        >
+          <p className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.24em] text-[#777777] mb-5 flex items-center gap-2.5">
+            <span className="h-px w-6 bg-[#C83E37]" />
+            01 — About
+          </p>
+          <h2 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-semibold uppercase tracking-[-0.03em] leading-[0.98] text-[#F2F0EC]">
+            Behind The
+            <br />
+            Systems<span className="text-[#C83E37]">.</span>
+          </h2>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Narrative Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8"
-          >
-            <div className="inline-flex items-center gap-2 rounded-lg bg-[#163832]/75 border border-[#8EB69B]/30 px-3 py-1 text-xs font-medium text-[#8EB69B] mb-5">
-              <Target className="h-3.5 w-3.5" />
-              Profile &amp; Career Focus
-            </div>
+        {/* Right Asymmetrical Editorial Bio */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
+          className="lg:col-span-7 space-y-6"
+        >
+          <p className="font-[family-name:var(--font-space-grotesk)] text-xl sm:text-2xl leading-snug text-[#F2F0EC] font-normal">
+            I am {SITE_CONFIG.name}, a Data Scientist and AI/ML Engineer based in{" "}
+            {SITE_CONFIG.location}, focused on building practical, reliable, and scalable intelligent systems.
+          </p>
 
-            <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-slate-300">
-              <p>
-                I am a <span className="text-white font-semibold">Data Scientist and AI/ML Engineer</span>{" "}
-                with hands-on experience in predictive modeling, data analytics, machine learning pipelines,
-                data preprocessing, feature engineering, and AI-powered application development.
-              </p>
-              <p>
-                My toolkit spans <span className="text-[#8EB69B] font-medium">Python</span>, Scikit-learn,
-                LLM-based applications, <span className="text-[#8EB69B] font-medium">FastAPI</span>, SQL,
-                MongoDB, Apache Druid, and modern data visualization technologies.
-              </p>
-              <p>
-                I enjoy bridging the gap between exploratory machine learning and dependable backend
-                engineering—shipping APIs, automation workflows, and analytical tools that turn complex
-                datasets into clear, real-world decisions.
-              </p>
-            </div>
-
-            {/* Verified Resume Snapshot Stats */}
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              {VERIFIED_STATS.map((stat, idx) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-[#235347]/85 bg-[#0B2B26]/70 p-4"
-                >
-                  <p className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-white">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#8EB69B] uppercase tracking-wide">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#8EB69B] leading-snug">
-                    {stat.subtext}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Expertise Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {ABOUT_HIGHLIGHTS.map((item, idx) => {
-              const Icon = ICON_MAP[item.icon as keyof typeof ICON_MAP] || Sparkles;
-              const isWide = idx === ABOUT_HIGHLIGHTS.length - 1;
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.07 }}
-                  className={`glass-card glass-card-hover rounded-2xl p-5 sm:p-6 ${
-                    isWide ? "sm:col-span-2" : ""
-                  }`}
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#235347]/65 via-[#163832]/75 to-[#8EB69B]/20 border border-[#8EB69B]/35 text-[#8EB69B] mb-4">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#8EB69B]">
-                    {item.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm leading-relaxed text-[#A5A5A5]">
+            <p>
+              My work centers on Python-based machine learning pipelines, data cleaning, exploratory data analysis, feature engineering, and rigorous model evaluation — turning messy, real-world datasets into structured insights.
+            </p>
+            <p>
+              Beyond modeling, I build FastAPI REST services, integrate SQL, MongoDB, and Apache Druid databases, and develop LLM-powered applications including automated voice assistants and natural-language analytics APIs.
+            </p>
           </div>
-        </div>
+
+          {/* Minimal specification-style verified stats */}
+          <div className="pt-8 mt-4 border-t border-[#F2F0EC]/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {VERIFIED_STATS.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2F0EC]">
+                  {stat.value}
+                </p>
+                <p className="mt-1.5 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#C83E37]">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-xs text-[#777777] leading-snug">
+                  {stat.subtext}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

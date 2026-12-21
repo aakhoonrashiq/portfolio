@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#051F20",
+  themeColor: "#252525",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,7 +83,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-[family-name:var(--font-inter)] bg-[#051F20] text-[#DAF1DE] antialiased">
+      <body className="font-[family-name:var(--font-inter)] bg-[#252525] text-[#F2F0EC] antialiased">
         {children}
       </body>
     </html>

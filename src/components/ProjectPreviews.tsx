@@ -4,18 +4,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mic,
-  PhoneCall,
-  Sparkles,
   BarChart3,
   TrendingUp,
-  FileText,
+  ArrowRight,
   ShieldCheck,
   ShieldAlert,
-  Globe,
-  ArrowRight,
-  Database,
-  CheckCircle2,
-  Wallet,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -32,62 +25,60 @@ import {
   Cell,
 } from "recharts";
 
-function DemoBadge({ label = "Illustrative Demo Data" }: { label?: string }) {
+function DemoLabel({ text = "Illustrative Demo" }: { text?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/25 bg-amber-500/10 px-2 py-0.5 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-amber-200/90">
-      <span className="h-1 w-1 rounded-full bg-amber-300" />
-      {label}
+    <span className="inline-flex items-center gap-1.5 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#777777]">
+      <span className="h-1 w-1 rounded-full bg-[#C83E37]" />
+      {text}
     </span>
   );
 }
 
-/* 1. AI-Powered Voice Receptionist */
+/* 01 — AI-Powered Voice Receptionist */
 const VOICE_DOMAINS = {
   Healthcare: {
-    user: "Hi, I need to reschedule my dental appointment to Friday morning.",
-    ai: "Sure! I found your slot on Thursday at 3:00 PM. Friday at 10:30 AM is open — shall I confirm?",
-    meta: "Intent: reschedule_appointment • DB: MongoDB",
+    user: "Need to reschedule my appointment to Friday morning.",
+    ai: "Thursday 3:00 PM found. Friday 10:30 AM is available — confirm?",
+    meta: "intent: reschedule_appointment  /  store: mongodb",
   },
   Education: {
-    user: "When does the next AI & Python bootcamp orientation start?",
-    ai: "Orientation begins Monday at 11:00 AM. I can reserve a seat and send the schedule to your email.",
-    meta: "Intent: course_inquiry • Memory: Active",
+    user: "When does the next Python & AI orientation start?",
+    ai: "Orientation begins Monday at 11:00 AM. Shall I reserve your seat?",
+    meta: "intent: course_inquiry  /  memory: active",
   },
   Wholesale: {
-    user: "Can you check the status of bulk order #WH-482?",
-    ai: "Order #WH-482 is packed and scheduled for dispatch tomorrow morning. Want SMS tracking updates?",
-    meta: "Intent: order_status • API: FastAPI",
+    user: "Status check on bulk order #WH-482?",
+    ai: "Order #WH-482 is packed and scheduled for dispatch tomorrow morning.",
+    meta: "intent: order_status  /  api: fastapi",
   },
 } as const;
 
 export function VoiceReceptionistPreview() {
   const [domain, setDomain] = useState<keyof typeof VOICE_DOMAINS>("Healthcare");
   const current = VOICE_DOMAINS[domain];
-  const bars = [14, 26, 38, 22, 44, 30, 18, 36, 48, 24, 34, 20, 40, 16];
+  const bars = [12, 24, 42, 20, 52, 34, 18, 46, 56, 28, 38, 22, 48, 30, 16, 40, 24, 14];
 
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#8EB69B]">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#235347]/65 border border-[#8EB69B]/40">
-            <PhoneCall className="h-3.5 w-3.5" />
-          </span>
-          Voice Assistant
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2F0EC]/10 pb-4">
+        <div className="flex items-center gap-2.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#F2F0EC]">
+          <Mic className="h-3.5 w-3.5 text-[#C83E37]" />
+          Acoustic Pipeline
         </div>
-        <DemoBadge />
+        <DemoLabel />
       </div>
 
       {/* Domain selector */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {(Object.keys(VOICE_DOMAINS) as Array<keyof typeof VOICE_DOMAINS>).map((d) => (
           <button
             key={d}
             type="button"
             onClick={() => setDomain(d)}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-1 text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
               domain === d
-                ? "bg-[#235347] text-[#DAF1DE] border border-[#8EB69B]/55"
-                : "bg-[#163832]/80 text-[#8EB69B] border border-[#235347]/90 hover:text-[#DAF1DE]"
+                ? "border-[#C83E37] bg-[#C83E37]/15 text-[#F2F0EC]"
+                : "border-[#F2F0EC]/12 text-[#777777] hover:text-[#F2F0EC]"
             }`}
           >
             {d}
@@ -95,57 +86,56 @@ export function VoiceReceptionistPreview() {
         ))}
       </div>
 
-      {/* Waveform */}
-      <div className="flex items-center justify-center gap-1 rounded-xl border border-[#235347]/85 bg-[#0B2B26]/85 py-3 px-4">
-        <Mic className="h-3.5 w-3.5 text-[#8EB69B] mr-2 shrink-0" />
-        <div className="flex items-center gap-1 h-9">
-          {bars.map((h, i) => (
-            <motion.span
-              key={i}
-              animate={{ height: [Math.max(8, h * 0.45), h * 0.85, Math.max(8, h * 0.45)] }}
-              transition={{
-                duration: 1.2 + (i % 4) * 0.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.06,
-              }}
-              className="w-1 rounded-full bg-gradient-to-t from-[#235347] via-[#8EB69B] to-[#DAF1DE]"
-            />
-          ))}
-        </div>
-        <span className="ml-2 text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-emerald-300 shrink-0">
-          LIVE
-        </span>
+      {/* Sculpted industrial audio waveform */}
+      <div className="relative flex items-center justify-center gap-[5px] py-8 border border-[#F2F0EC]/8 bg-[#0B0B0B]">
+        {bars.map((h, i) => (
+          <motion.span
+            key={i}
+            animate={{
+              height: [Math.max(10, h * 0.35), h, Math.max(10, h * 0.35)],
+            }}
+            transition={{
+              duration: 1.4 + (i % 4) * 0.22,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.05,
+            }}
+            className={`w-[3px] ${
+              i === 8 || i === 9 ? "bg-[#C83E37]" : "bg-[#F2F0EC]/75"
+            }`}
+          />
+        ))}
       </div>
 
-      {/* Chat bubbles */}
-      <div className="space-y-2 text-xs">
-        <div className="ml-auto max-w-[90%] rounded-xl rounded-tr-sm bg-[#163832] px-3 py-2 text-slate-200 border border-[#235347]">
+      {/* Transcript exchange */}
+      <div className="space-y-3 text-xs sm:text-sm">
+        <div className="border-l-2 border-[#F2F0EC]/25 pl-4 py-1 text-[#A5A5A5]">
+          <span className="block text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#777777] mb-1">
+            Caller
+          </span>
           {current.user}
         </div>
-        <div className="mr-auto max-w-[92%] rounded-xl rounded-tl-sm bg-gradient-to-r from-[#235347]/65 to-[#163832]/80 px-3 py-2 text-slate-100 border border-[#8EB69B]/35">
-          <div className="flex items-center gap-1 text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B] mb-1">
-            <Sparkles className="h-3 w-3" />
+        <div className="border-l-2 border-[#C83E37] pl-4 py-1 text-[#F2F0EC]">
+          <span className="block text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#C83E37] mb-1">
             AI Receptionist
-          </div>
+          </span>
           {current.ai}
         </div>
       </div>
 
-      <div className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]/70 pt-1 border-t border-[#235347]/75">
+      <p className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#777777] border-t border-[#F2F0EC]/10 pt-3">
         {current.meta}
-      </div>
+      </p>
     </div>
   );
 }
 
-/* 2. AI Chart Generation & Description APIs */
+/* 02 — AI-Powered Chart Generation & Description APIs */
 const QUERY_PRESETS = [
   {
-    id: "revenue",
-    query: "Show monthly revenue trend for Q1–Q2",
-    insight:
-      "Illustrative insight: Revenue rises steadily across the 6-month sample, accelerating between April and June.",
+    id: "trend",
+    query: "Show monthly metric trend Q1–Q2",
+    insight: "Illustrative summary: Steady upward progression from Jan to Jun in sample dataset.",
     data: [
       { label: "Jan", value: 42 },
       { label: "Feb", value: 48 },
@@ -156,14 +146,13 @@ const QUERY_PRESETS = [
     ],
   },
   {
-    id: "queries",
-    query: "Compare API requests by category",
-    insight:
-      "Illustrative insight: Analytics and SQL retrieval account for the highest share of sample API requests.",
+    id: "mix",
+    query: "Compare queries by endpoint",
+    insight: "Illustrative summary: SQL retrieval and chart specs lead total sample API volume.",
     data: [
       { label: "SQL", value: 78 },
-      { label: "Charts", value: 64 },
-      { label: "Summary", value: 52 },
+      { label: "Chart", value: 64 },
+      { label: "Text", value: 52 },
       { label: "Druid", value: 45 },
     ],
   },
@@ -175,16 +164,16 @@ export function ChartApisPreview() {
   const preset = QUERY_PRESETS[presetIdx];
 
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2F0EC]/10 pb-4">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setChartType("bar")}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider border cursor-pointer ${
               chartType === "bar"
-                ? "bg-[#235347] text-[#DAF1DE] border border-[#8EB69B]/45"
-                : "bg-[#163832] text-[#8EB69B] border border-[#235347]/90"
+                ? "border-[#C83E37] bg-[#C83E37]/15 text-[#F2F0EC]"
+                : "border-[#F2F0EC]/12 text-[#777777]"
             }`}
           >
             <BarChart3 className="h-3 w-3" /> Bar
@@ -192,29 +181,28 @@ export function ChartApisPreview() {
           <button
             type="button"
             onClick={() => setChartType("line")}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider border cursor-pointer ${
               chartType === "line"
-                ? "bg-[#235347] text-[#DAF1DE] border border-[#8EB69B]/55"
-                : "bg-[#163832] text-[#8EB69B] border border-[#235347]/90"
+                ? "border-[#C83E37] bg-[#C83E37]/15 text-[#F2F0EC]"
+                : "border-[#F2F0EC]/12 text-[#777777]"
             }`}
           >
             <TrendingUp className="h-3 w-3" /> Line
           </button>
         </div>
-        <DemoBadge />
+        <DemoLabel />
       </div>
 
-      {/* Natural-language query selector */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {QUERY_PRESETS.map((q, idx) => (
           <button
             key={q.id}
             type="button"
             onClick={() => setPresetIdx(idx)}
-            className={`text-left rounded-lg border px-2.5 py-1.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 text-[11px] font-[family-name:var(--font-jetbrains-mono)] border transition-colors cursor-pointer ${
               presetIdx === idx
-                ? "border-[#8EB69B]/55 bg-[#163832]/75 text-[#DAF1DE]"
-                : "border-[#235347]/90 bg-[#0B2B26]/75 text-[#8EB69B] hover:text-[#DAF1DE]"
+                ? "border-[#F2F0EC]/45 bg-[#0B0B0B] text-[#F2F0EC]"
+                : "border-[#F2F0EC]/10 text-[#777777] hover:text-[#F2F0EC]"
             }`}
           >
             &quot;{q.query}&quot;
@@ -222,116 +210,96 @@ export function ChartApisPreview() {
         ))}
       </div>
 
-      {/* Chart */}
-      <div className="h-40 w-full rounded-xl border border-[#235347]/75 bg-[#0B2B26]/70 p-2">
+      <div className="h-52 w-full border border-[#F2F0EC]/8 bg-[#0B0B0B] p-3">
         <ResponsiveContainer width="100%" height="100%">
           {chartType === "bar" ? (
             <BarChart data={preset.data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(142,182,155,0.16)" />
-              <XAxis dataKey="label" tick={{ fill: "#8EB69B", fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#8EB69B", fontSize: 10 }} axisLine={false} tickLine={false} width={28} />
+              <CartesianGrid strokeDasharray="2 4" stroke="rgba(242,240,236,0.08)" />
+              <XAxis dataKey="label" tick={{ fill: "#777777", fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "#777777", fontSize: 10 }} axisLine={false} tickLine={false} width={28} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0B2B26",
-                  border: "1px solid rgba(142,182,155,0.4)",
-                  borderRadius: "10px",
+                  backgroundColor: "#141414",
+                  border: "1px solid rgba(242,240,236,0.2)",
                   fontSize: "11px",
-                  color: "#DAF1DE",
+                  color: "#F2F0EC",
                 }}
               />
-              <Bar dataKey="value" fill="#8EB69B" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="value" fill="#F2F0EC" radius={[0, 0, 0, 0]} />
             </BarChart>
           ) : (
             <LineChart data={preset.data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(142,182,155,0.16)" />
-              <XAxis dataKey="label" tick={{ fill: "#8EB69B", fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#8EB69B", fontSize: 10 }} axisLine={false} tickLine={false} width={28} />
+              <CartesianGrid strokeDasharray="2 4" stroke="rgba(242,240,236,0.08)" />
+              <XAxis dataKey="label" tick={{ fill: "#777777", fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "#777777", fontSize: 10 }} axisLine={false} tickLine={false} width={28} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0B2B26",
-                  border: "1px solid rgba(142,182,155,0.45)",
-                  borderRadius: "10px",
+                  backgroundColor: "#141414",
+                  border: "1px solid rgba(242,240,236,0.2)",
                   fontSize: "11px",
-                  color: "#DAF1DE",
+                  color: "#F2F0EC",
                 }}
               />
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke="#8EB69B"
-                strokeWidth={2.5}
-                dot={{ fill: "#DAF1DE", r: 3.5 }}
+                stroke="#F2F0EC"
+                strokeWidth={2}
+                dot={{ fill: "#C83E37", r: 4, strokeWidth: 0 }}
               />
             </LineChart>
           )}
         </ResponsiveContainer>
       </div>
 
-      {/* AI Description */}
-      <div className="rounded-xl border border-[#8EB69B]/25 bg-[#163832]/70 px-3 py-2 text-[11px] leading-relaxed text-[#DAF1DE]/90">
-        <span className="inline-flex items-center gap-1 font-semibold text-[#DAF1DE] mr-1.5">
-          <Sparkles className="h-3 w-3" />
-          AI Summary:
-        </span>
+      <p className="border-l-2 border-[#C83E37] pl-3.5 text-xs text-[#A5A5A5] leading-relaxed">
         {preset.insight}
-      </div>
+      </p>
     </div>
   );
 }
 
-/* 3. AI-Based Resume Screening System */
+/* 03 — AI-Based Resume Screening System */
 const SAMPLE_CANDIDATES = [
-  { name: "Candidate A", match: "High Match", score: 88, skills: ["Python", "SQL", "ML"] },
-  { name: "Candidate B", match: "Strong Match", score: 74, skills: ["Python", "Pandas", "NLP"] },
-  { name: "Candidate C", match: "Partial Match", score: 56, skills: ["SQL", "Excel"] },
+  { rank: "01", label: "Candidate A", tier: "High Match", fill: "88%", tags: ["Python", "SQL", "ML"] },
+  { rank: "02", label: "Candidate B", tier: "Strong Match", fill: "74%", tags: ["Python", "NLP", "Pandas"] },
+  { rank: "03", label: "Candidate C", tier: "Partial Match", fill: "52%", tags: ["SQL", "Excel"] },
 ];
 
 export function ResumeScreeningPreview() {
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#8EB69B]">
-          <FileText className="h-3.5 w-3.5" />
-          JD → Resume Ranker
-        </div>
-        <DemoBadge />
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-5">
+      <div className="flex items-center justify-between border-b border-[#F2F0EC]/10 pb-4">
+        <span className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#F2F0EC]">
+          NLP Ranking Output
+        </span>
+        <DemoLabel />
       </div>
 
-      <div className="rounded-xl border border-dashed border-[#8EB69B]/35 bg-[#0B2B26]/70 px-3 py-2 text-[11px] text-[#8EB69B]">
-        Target JD: <span className="text-slate-200 font-medium">Data Scientist (Python, SQL, NLP, ML)</span>
-      </div>
-
-      <div className="space-y-2.5">
+      <div className="space-y-4">
         {SAMPLE_CANDIDATES.map((c, idx) => (
-          <div
-            key={c.name}
-            className="rounded-xl border border-[#235347]/85 bg-[#0B2B26]/75 p-2.5"
-          >
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-semibold text-white">
-                #{idx + 1} {c.name}
+          <div key={c.rank} className="space-y-2 pb-4 border-b last:border-b-0 border-[#F2F0EC]/8">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-[family-name:var(--font-jetbrains-mono)] text-[#F2F0EC]">
+                <span className="text-[#C83E37] mr-2">{c.rank}</span>
+                {c.label}
               </span>
-              <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#8EB69B]">
-                {c.match}
+              <span className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-[#A5A5A5]">
+                {c.tier}
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-[#235347] overflow-hidden mb-2">
+            <div className="h-[2px] w-full bg-[#F2F0EC]/10">
               <motion.div
                 initial={{ width: 0 }}
-                whileInView={{ width: `${c.score}%` }}
+                whileInView={{ width: c.fill }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: idx * 0.1 }}
-                className="h-full rounded-full bg-gradient-to-r from-[#235347] via-[#8EB69B] to-[#DAF1DE]"
+                className={`h-full ${idx === 0 ? "bg-[#C83E37]" : "bg-[#F2F0EC]/70"}`}
               />
             </div>
-            <div className="flex flex-wrap gap-1">
-              {c.skills.map((s) => (
-                <span
-                  key={s}
-                  className="rounded bg-[#163832] border border-[#235347]/90 px-1.5 py-0.5 text-[10px] text-slate-300"
-                >
-                  {s}
-                </span>
+            <div className="flex flex-wrap gap-2 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-[#777777]">
+              {c.tags.map((t) => (
+                <span key={t}>{t}</span>
               ))}
             </div>
           </div>
@@ -341,151 +309,138 @@ export function ResumeScreeningPreview() {
   );
 }
 
-/* 4. Fake Review Detection Model */
+/* 04 — Fake Review Detection Model */
 const SAMPLE_REVIEWS = [
   {
-    id: "r1",
-    text: "Battery lasts two days under normal use and the screen is easy to read outdoors. Packaging arrived intact.",
-    label: "Genuine",
-    isFake: false,
-    signal: "Balanced detail, specific product usage cues",
+    text: "Battery lasts two days under normal use and the screen reads clearly outdoors. Packaging arrived intact.",
+    verdict: "Genuine",
+    suspicious: false,
+    note: "Balanced product-specific phrasing",
   },
   {
-    id: "r2",
-    text: "BEST PRODUCT EVER!! Buy now!! 10/10 life changing miracle item, everyone must order 5 today!!!",
-    label: "Flagged Suspicious",
-    isFake: true,
-    signal: "Excessive exclamation, promotional phrasing",
+    text: "BEST PRODUCT EVER!! Buy now!! Miracle item, everyone must order 5 today!!!",
+    verdict: "Flagged Suspicious",
+    suspicious: true,
+    note: "Excessive exclamation and promotional cues",
   },
 ];
 
 export function FakeReviewPreview() {
-  const [selected, setSelected] = useState(0);
-  const active = SAMPLE_REVIEWS[selected];
+  const [idx, setIdx] = useState(0);
+  const current = SAMPLE_REVIEWS[idx];
 
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[#DAF1DE]">TF-IDF + Logistic Classifier</span>
-        <DemoBadge />
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-5">
+      <div className="flex items-center justify-between border-b border-[#F2F0EC]/10 pb-4">
+        <span className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#F2F0EC]">
+          TF-IDF + Logistic Classifier
+        </span>
+        <DemoLabel />
       </div>
 
-      <div className="flex gap-1.5">
-        {SAMPLE_REVIEWS.map((r, i) => (
+      <div className="flex gap-2">
+        {SAMPLE_REVIEWS.map((_, i) => (
           <button
-            key={r.id}
+            key={i}
             type="button"
-            onClick={() => setSelected(i)}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium cursor-pointer border transition-colors ${
-              selected === i
-                ? "border-[#8EB69B]/55 bg-[#235347]/65 text-[#DAF1DE]"
-                : "border-[#235347]/90 bg-[#163832]/80 text-[#8EB69B]"
+            onClick={() => setIdx(i)}
+            className={`px-3 py-1 text-[10px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] border cursor-pointer ${
+              idx === i
+                ? "border-[#C83E37] bg-[#C83E37]/15 text-[#F2F0EC]"
+                : "border-[#F2F0EC]/12 text-[#777777]"
             }`}
           >
-            Sample {i + 1}
+            Sample 0{i + 1}
           </button>
         ))}
       </div>
 
-      <div className="rounded-xl border border-[#235347]/85 bg-[#0B2B26]/75 p-3 text-xs leading-relaxed text-slate-200">
-        &quot;{active.text}&quot;
-      </div>
+      <p className="border border-[#F2F0EC]/8 bg-[#0B0B0B] p-4 text-sm leading-relaxed text-[#F2F0EC]/90">
+        &quot;{current.text}&quot;
+      </p>
 
-      <div
-        className={`flex items-start gap-2.5 rounded-xl border p-3 ${
-          active.isFake
-            ? "border-rose-400/30 bg-rose-500/10 text-rose-200"
-            : "border-emerald-400/30 bg-emerald-500/10 text-emerald-200"
-        }`}
-      >
-        {active.isFake ? (
-          <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
+      <div className="flex items-start gap-3 border-l-2 pl-4 py-1 border-[#C83E37]">
+        {current.suspicious ? (
+          <ShieldAlert className="h-4 w-4 text-[#C83E37] shrink-0 mt-0.5" />
         ) : (
-          <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-emerald-400" />
+          <ShieldCheck className="h-4 w-4 text-[#F2F0EC] shrink-0 mt-0.5" />
         )}
         <div className="text-xs">
-          <p className="font-semibold">Predicted: {active.label}</p>
-          <p className="text-[11px] opacity-85 mt-0.5">{active.signal}</p>
+          <p className="font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-[#F2F0EC]">
+            {current.verdict}
+          </p>
+          <p className="text-[#A5A5A5] mt-0.5">{current.note}</p>
         </div>
       </div>
     </div>
   );
 }
 
-/* 5. Web Scraping Project */
-const PIPELINE_STEPS = [
-  { label: "Fetch HTML", tool: "Requests", icon: Globe },
-  { label: "Parse DOM", tool: "BeautifulSoup", icon: Database },
-  { label: "Clean Data", tool: "Normalize", icon: CheckCircle2 },
-];
-
+/* 05 — Web Scraping Project */
 export function WebScraperPreview() {
+  const stages = [
+    { step: "01", label: "Fetch HTML", tool: "Requests" },
+    { step: "02", label: "Parse DOM", tool: "BeautifulSoup" },
+    { step: "03", label: "Clean Dataset", tool: "Structured Output" },
+  ];
+
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-emerald-300">Extraction Pipeline</span>
-        <DemoBadge label="Architecture Preview" />
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-6">
+      <div className="flex items-center justify-between border-b border-[#F2F0EC]/10 pb-4">
+        <span className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#F2F0EC]">
+          Extraction Schematic
+        </span>
+        <DemoLabel text="Architecture" />
       </div>
 
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-        {PIPELINE_STEPS.map((step, i) => {
-          const Icon = step.icon;
-          return (
-            <div key={step.label} className="flex items-center gap-2 flex-1">
-              <div className="flex-1 rounded-xl border border-[#235347]/90 bg-[#0B2B26]/85 p-3 text-center">
-                <Icon className="h-4 w-4 mx-auto text-[#8EB69B] mb-1" />
-                <p className="text-[11px] font-semibold text-white">{step.label}</p>
-                <p className="text-[10px] text-[#8EB69B]">{step.tool}</p>
-              </div>
-              {i < PIPELINE_STEPS.length - 1 && (
-                <ArrowRight className="hidden sm:block h-3.5 w-3.5 text-[#235347] shrink-0" />
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="rounded-xl border border-[#235347]/85 bg-[#0B2B26]/95 p-3 font-[family-name:var(--font-jetbrains-mono)] text-[10px] text-[#8EB69B] space-y-1">
-        <p>
-          <span className="text-[#8EB69B]">soup</span>.select(<span className="text-amber-200">&quot;.record-card&quot;</span>) → <span className="text-emerald-300">structured rows</span>
-        </p>
-        <p>
-          Output: <span className="text-slate-200">cleaned_dataset.csv</span> (nulls stripped, trimmed)
-        </p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+        {stages.map((s, i) => (
+          <div key={s.step} className="relative border border-[#F2F0EC]/10 bg-[#0B0B0B] p-4">
+            <span className="font-[family-name:var(--font-jetbrains-mono)] text-[10px] text-[#C83E37]">
+              {s.step}
+            </span>
+            <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-sm font-semibold uppercase tracking-wide text-[#F2F0EC]">
+              {s.label}
+            </p>
+            <p className="text-xs text-[#777777] mt-0.5">{s.tool}</p>
+            {i < stages.length - 1 && (
+              <ArrowRight className="hidden sm:block absolute -right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#777777] z-10" />
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-/* 6. Expense Tracker */
+/* 06 — Expense Tracker */
 const EXPENSE_DATA = [
-  { name: "Food", value: 34, color: "#DAF1DE" },
-  { name: "Housing", value: 40, color: "#8EB69B" },
-  { name: "Travel", value: 14, color: "#4E8A74" },
-  { name: "Other", value: 12, color: "#235347" },
+  { name: "Housing", value: 40, color: "#F2F0EC" },
+  { name: "Food", value: 34, color: "#8C8C8C" },
+  { name: "Travel", value: 14, color: "#C83E37" },
+  { name: "Other", value: 12, color: "#3A3A3A" },
 ];
 
 export function ExpenseTrackerPreview() {
   return (
-    <div className="rounded-2xl border border-[#235347] bg-[#0B2B26]/90 p-4 flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-[#8EB69B]">
-          <Wallet className="h-3.5 w-3.5" />
-          Category Breakdown
-        </div>
-        <DemoBadge />
+    <div className="surface-panel p-6 sm:p-8 flex flex-col gap-5">
+      <div className="flex items-center justify-between border-b border-[#F2F0EC]/10 pb-4">
+        <span className="text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] text-[#F2F0EC]">
+          Budget Allocation
+        </span>
+        <DemoLabel />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 items-center">
-        <div className="h-32 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div className="h-40 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={EXPENSE_DATA}
                 dataKey="value"
-                innerRadius={28}
-                outerRadius={50}
-                paddingAngle={3}
+                innerRadius={38}
+                outerRadius={62}
+                paddingAngle={2}
               >
                 {EXPENSE_DATA.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} stroke="none" />
@@ -493,28 +448,30 @@ export function ExpenseTrackerPreview() {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0B2B26",
-                  border: "1px solid rgba(142,182,155,0.35)",
-                  borderRadius: "8px",
+                  backgroundColor: "#141414",
+                  border: "1px solid rgba(242,240,236,0.2)",
                   fontSize: "11px",
-                  color: "#DAF1DE",
+                  color: "#F2F0EC",
                 }}
               />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-3">
           {EXPENSE_DATA.map((item) => (
-            <div key={item.name} className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2 text-slate-300">
+            <div
+              key={item.name}
+              className="flex items-center justify-between border-b border-[#F2F0EC]/8 pb-2 text-xs"
+            >
+              <span className="flex items-center gap-2.5 text-[#A5A5A5]">
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
+                  className="h-2.5 w-2.5"
                   style={{ backgroundColor: item.color }}
                 />
                 {item.name}
               </span>
-              <span className="font-[family-name:var(--font-jetbrains-mono)] text-[#8EB69B]">
+              <span className="font-[family-name:var(--font-jetbrains-mono)] text-[#F2F0EC]">
                 {item.value}%
               </span>
             </div>
